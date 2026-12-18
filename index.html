@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Desenha Comigo</title>
+<meta name="claude:search" content="Aplicativo infantil para aprender a desenhar passo a passo, em português, com cerca de 60 desenhos (bichos, fantasia, veículos, comida, natureza). A criança escolhe numa grade de miniaturas e segue um contorno-guia na tela, com pincel, cores e borracha. Tem modo assistir (o desenho se monta sozinho), modo grade de quadrículas para copiar para uma folha A4, traçar foto e uma galeria. Parecido com o app Simply Draw.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ff6b6b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Desenha Comigo">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+  :root{
+    --bg1:#f3f7ff; --bg2:#e9fbf3; --ink:#39324a; --card:#ffffff;
+    --coral:#ff6b6b; --sun:#ffc93c; --grass:#43c98a; --sky:#4aa7ff; --grape:#9b7bff; --bubble:#ff7fc4;
+    --pink:#ff5aa5; --pink-d:#e63e8c; --blue:#4aa7ff; --yellow:#ffd23f;
+    --green:#43c98a; --purple:#9b7bff; --shadow:0 10px 24px rgba(90,70,150,.15);
+    --radius:24px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  html,body{margin:0;height:100%;overflow:hidden}
+  body{
+    font-family:"Fredoka","Baloo 2","Comic Sans MS","Trebuchet MS","Segoe UI Rounded",system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 12% 16%, rgba(255,201,60,.16), transparent 42%),
+      radial-gradient(circle at 88% 84%, rgba(74,167,255,.16), transparent 44%),
+      linear-gradient(160deg,var(--bg1),var(--bg2));
+    background-attachment:fixed;
+    -webkit-user-select:none;user-select:none;touch-action:none;
+  }
+  button{font-family:inherit;cursor:pointer;border:none}
+  .screen{position:fixed;inset:0;display:none;flex-direction:column}
+  .screen.active{display:flex}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- ================= HOME ================= -->
+<section id="home" class="screen active">
+  <style>
+    #home{align-items:center;justify-content:center;gap:9px;padding:26px 22px;text-align:center}
+    #home .mascot{width:116px;height:116px}
+    #home .logo{font-size:clamp(38px,9.5vw,62px);font-weight:700;line-height:.92;letter-spacing:.5px}
+    #home .logo .w1{color:var(--coral)} #home .logo .w2{color:var(--sky)}
+    #home .sub{font-size:clamp(15px,3.6vw,19px);color:#8a7aa0;margin:2px 0 14px;font-weight:500}
+    .bigbtns{display:flex;flex-direction:column;gap:12px;width:min(390px,92vw)}
+    .bigbtn{display:flex;align-items:center;gap:15px;padding:13px 16px;border-radius:22px;
+      background:var(--card);box-shadow:var(--shadow);font-size:19px;font-weight:600;color:var(--ink);
+      transition:transform .12s;text-align:left;animation:pop .5s both}
+    .bigbtn:nth-child(2){animation-delay:.06s} .bigbtn:nth-child(3){animation-delay:.12s}
+    .bigbtn:nth-child(4){animation-delay:.18s} .bigbtn:nth-child(5){animation-delay:.24s}
+    .bigbtn:active{transform:scale(.96)}
+    .bigbtn .ic{width:52px;height:52px;flex:0 0 auto;border-radius:16px;background:var(--a,var(--coral));
+      color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 5px 12px rgba(90,70,150,.2)}
+    .bigbtn small{display:block;font-size:12.5px;font-weight:500;color:#9a8ab0;margin-top:1px}
+    #home .pot{position:absolute;bottom:14px;font-size:13px;color:#b0a3c4}
+    @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+    @keyframes wiggle{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+    #home .mascot{animation:wiggle 2.4s ease-in-out .6s 3}
+  </style>
+  <svg class="mascot" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="60" cy="111" rx="30" ry="6" fill="rgba(90,70,150,.14)"/>
+    <path d="M60 6 L80 33 L40 33 Z" fill="#ffd36b"/>
+    <path d="M60 15 L71 33 L49 33 Z" fill="#8b5a2b"/>
+    <rect x="34" y="31" width="52" height="72" rx="15" fill="#ff6b6b"/>
+    <rect x="34" y="45" width="52" height="7" fill="#fff" opacity=".92"/>
+    <rect x="34" y="89" width="52" height="7" fill="#fff" opacity=".92"/>
+    <circle cx="51" cy="67" r="6" fill="#fff"/><circle cx="69" cy="67" r="6" fill="#fff"/>
+    <circle cx="52" cy="68" r="2.8" fill="#39324a"/><circle cx="70" cy="68" r="2.8" fill="#39324a"/>
+    <circle cx="44" cy="76" r="3.6" fill="#ff9a9a"/><circle cx="76" cy="76" r="3.6" fill="#ff9a9a"/>
+    <path d="M50 78 Q60 86 70 78" stroke="#39324a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M86 72 Q99 68 101 55" stroke="#ff6b6b" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </svg>
+  <div class="logo"><span class="w1">Desenha</span> <span class="w2">Comigo</span></div>
+  <div class="sub">vamos aprender a desenhar! ✏️</div>
+  <div class="bigbtns">
+    <button class="bigbtn" data-go="learn" style="--a:var(--coral)"><span class="ic">🎨</span><span>Aprender a desenhar<small>escolha e siga o passo a passo</small></span></button>
+    <button class="bigbtn" id="btnTrace" style="--a:var(--sky)"><span class="ic">📷</span><span>Traçar uma foto<small>desenhe por cima de qualquer foto</small></span></button>
+    <button class="bigbtn" id="btnFree" style="--a:var(--grass)"><span class="ic">🖍️</span><span>Desenho livre<small>crie o que quiser</small></span></button>
+    <button class="bigbtn" data-go="gallery" style="--a:var(--grape)"><span class="ic">🖼️</span><span>Meus desenhos<small>veja o que você guardou</small></span></button>
+  </div>
+  <div class="pot">feito com carinho 💜</div>
+</section>
+
+<!-- ================= PICKER ================= -->
+<section id="learn" class="screen">
+  <style>
+    .topbar{display:flex;align-items:center;gap:12px;padding:14px 16px;flex:0 0 auto}
+    .topbar .back{background:var(--card);box-shadow:var(--shadow);border-radius:16px;
+      width:46px;height:46px;font-size:22px;display:flex;align-items:center;justify-content:center}
+    .topbar h2{margin:0;font-size:20px;font-weight:700}
+    .catrow{display:flex;gap:8px;padding:0 16px 8px;overflow-x:auto;flex:0 0 auto}
+    .cattab{padding:8px 16px;border-radius:999px;background:#fff;box-shadow:0 3px 8px rgba(120,80,160,.12);
+      font-size:14px;font-weight:600;color:#9a8ab0;white-space:nowrap;flex:0 0 auto}
+    .cattab.on{background:var(--purple);color:#fff}
+    .grid{flex:1 1 auto;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));
+      gap:12px;padding:8px 16px 28px}
+    .tile{position:relative;aspect-ratio:1;background:var(--card);border-radius:18px;box-shadow:var(--shadow);
+      overflow:hidden;transition:transform .12s;border:2.5px dashed #e6dff3}
+    .tile:active{transform:scale(.94)}
+    .tile canvas{position:absolute;inset:0;width:100%;height:100%}
+    .tile .nm{position:absolute;left:0;right:0;bottom:0;background:rgba(255,255,255,.9);color:var(--a,#6a5a85);
+      font-size:12px;font-weight:600;padding:3px 2px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .tile .emo{position:absolute;top:5px;left:6px;font-size:15px;opacity:.85}
+  </style>
+  <div class="topbar">
+    <button class="back" data-go="home">⬅️</button>
+    <h2>O que vamos desenhar?</h2>
+  </div>
+  <div class="catrow" id="catrow"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- ================= DRAW ================= -->
+<section id="draw" class="screen">
+  <style>
+    .dhead{display:flex;align-items:center;gap:8px;padding:10px 12px;flex:0 0 auto}
+    .dhead .back{background:var(--card);box-shadow:var(--shadow);border-radius:14px;
+      width:42px;height:42px;font-size:20px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+    .dhead .title{font-size:17px;font-weight:700;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .iconbtn{background:#fff;box-shadow:var(--shadow);border-radius:14px;height:42px;min-width:46px;padding:0 10px;
+      font-size:15px;font-weight:600;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:4px;flex:0 0 auto}
+    .iconbtn.on{background:var(--yellow)}
+    .stepbox{flex:0 0 auto;margin:0 12px 6px;background:#fff;border-radius:16px;box-shadow:var(--shadow);
+      padding:10px 12px;display:flex;align-items:center;gap:9px;font-size:15px}
+    .stepbox .stepn{background:var(--pink);color:#fff;border-radius:999px;min-width:28px;height:28px;
+      display:flex;align-items:center;justify-content:center;font-size:14px;padding:0 6px;flex:0 0 auto;font-weight:600}
+    .stepbox .txt{flex:1 1 auto;font-weight:500}
+    .stepnav{display:flex;gap:6px;flex:0 0 auto}
+    .stepnav button{background:#eef;border-radius:12px;width:34px;height:34px;font-size:17px;box-shadow:0 2px 5px rgba(120,80,160,.12)}
+    .stepnav button:disabled{opacity:.35}
+    .stepnav .play{background:var(--green);color:#fff}
+    .tracebar{flex:0 0 auto;margin:0 12px 6px;background:#fff;border-radius:16px;box-shadow:var(--shadow);
+      padding:10px 14px;display:flex;align-items:center;gap:12px;font-size:13px;color:#9a8ab0}
+    .tracebar input[type=range]{flex:1 1 auto;accent-color:var(--purple)}
+    .canvaswrap{flex:1 1 auto;position:relative;margin:0 12px;border-radius:var(--radius);overflow:hidden;
+      background:#fff;box-shadow:inset 0 0 0 3px rgba(155,123,255,.15)}
+    .canvaswrap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+    #guideCanvas{z-index:1}
+    #drawCanvas{z-index:2}
+    .tools{flex:0 0 auto;padding:10px 12px 14px;display:flex;flex-direction:column;gap:9px}
+    .colors{display:flex;flex-wrap:wrap;gap:7px;max-height:86px;overflow-y:auto;padding-bottom:2px;justify-content:center}
+    .sw{flex:0 0 auto;width:30px;height:30px;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.18);
+      border:3px solid #fff;transition:transform .1s}
+    .sw.on{transform:scale(1.2);border-color:var(--ink)}
+    .toolrow{display:flex;gap:7px;align-items:center;justify-content:space-between}
+    .tbtn{background:#fff;border-radius:14px;box-shadow:var(--shadow);height:46px;padding:0 10px;
+      font-size:14px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:5px;flex:1 1 auto;justify-content:center;white-space:nowrap}
+    .tbtn.on{background:var(--yellow)}
+    .tbtn:active{transform:scale(.95)}
+    .sizes{display:flex;gap:6px;flex:0 0 auto}
+    .szb{width:46px;height:46px;background:#fff;border-radius:14px;box-shadow:var(--shadow);
+      display:flex;align-items:center;justify-content:center}
+    .szb .dot{background:var(--ink);border-radius:50%}
+    .szb.on{background:var(--blue)}
+    .szb.on .dot{background:#fff}
+    .save{background:var(--green);color:#fff}
+  </style>
+  <div class="dhead">
+    <button class="back" id="drawBack">⬅️</button>
+    <div class="title" id="drawTitle">Desenho</div>
+    <button class="iconbtn" id="guideToggle">👁️</button>
+  </div>
+
+  <div class="stepbox" id="stepbox">
+    <span class="stepn" id="stepn">1</span>
+    <span class="txt" id="steptxt">Passo</span>
+    <div class="stepnav">
+      <button class="play" id="playStep" title="assistir">▶️</button>
+      <button id="prevStep">⬅️</button>
+      <button id="nextStep">➡️</button>
+    </div>
+  </div>
+
+  <div class="tracebar hidden" id="tracebar">
+    <button class="tbtn" id="pickPhoto" style="flex:0 0 auto;height:40px">📷 Escolher foto</button>
+    <span>Transparência</span>
+    <input type="range" id="traceOpacity" min="10" max="90" value="45">
+  </div>
+
+  <div class="canvaswrap">
+    <canvas id="guideCanvas"></canvas>
+    <canvas id="drawCanvas"></canvas>
+  </div>
+
+  <div class="tools">
+    <div class="colors" id="colors"></div>
+    <div class="toolrow">
+      <button class="tbtn" id="eraser">🧽</button>
+      <button class="tbtn" id="undo">↩️</button>
+      <button class="tbtn" id="clear">🗑️</button>
+      <button class="tbtn" id="gridToggle">▦ Grade</button>
+    </div>
+    <div class="toolrow">
+      <div class="sizes" id="sizes"></div>
+      <button class="tbtn save" id="save">💾 Guardar</button>
+    </div>
+  </div>
+  <input type="file" id="photoInput" accept="image/*" class="hidden">
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="gallery" class="screen">
+  <style>
+    .ggrid{flex:1 1 auto;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+      gap:14px;padding:8px 16px 28px}
+    .gcard{background:#fff;border-radius:18px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+    .gcard img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#fff}
+    .gcard .del{position:absolute;top:6px;right:6px;background:rgba(255,255,255,.9);border-radius:50%;
+      width:30px;height:30px;font-size:15px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+    .empty{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#a899bd;text-align:center;padding:24px}
+    .empty .big{font-size:60px}
+  </style>
+  <div class="topbar">
+    <button class="back" data-go="home">⬅️</button>
+    <h2>Meus desenhos</h2>
+  </div>
+  <div class="ggrid" id="ggrid"></div>
+  <div class="empty hidden" id="gempty">
+    <div class="big">🖼️</div>
+    <div>Ainda não há desenhos guardados.<br>Desenhe algo e toque em <b>Guardar</b>!</div>
+  </div>
+</section>
+
+<script>
+/* ===== helpers (ctx já escalado no espaço virtual 400x400) ===== */
+function C(c,x,y,r){c.beginPath();c.arc(x,y,r,0,7);c.stroke();}
+function E(c,x,y,rx,ry,rot){c.beginPath();c.ellipse(x,y,rx,ry,rot||0,0,7);c.stroke();}
+function L(c,x1,y1,x2,y2){c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();}
+function P(c,pts,close){c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)c.lineTo(pts[i][0],pts[i][1]);if(close)c.closePath();c.stroke();}
+function Q(c,x1,y1,cx,cy,x2,y2){c.beginPath();c.moveTo(x1,y1);c.quadraticCurveTo(cx,cy,x2,y2);c.stroke();}
+function BZ(c,x1,y1,a,b,d,e,x2,y2){c.beginPath();c.moveTo(x1,y1);c.bezierCurveTo(a,b,d,e,x2,y2);c.stroke();}
+function AR(c,x,y,r,a1,a2){c.beginPath();c.arc(x,y,r,a1,a2);c.stroke();}
+function STAR(c,cx,cy,R,r){c.beginPath();for(let i=0;i<10;i++){const rad=i%2?r:R;const a=-Math.PI/2+i*Math.PI/5;const x=cx+rad*Math.cos(a),y=cy+rad*Math.sin(a);i?c.lineTo(x,y):c.moveTo(x,y);}c.closePath();c.stroke();}
+function SPK(c,x,y,s){L(c,x-s,y,x+s,y);L(c,x,y-s,x,y+s);}
+function WAVE(c,x1,y,x2,amp,n){c.beginPath();c.moveTo(x1,y);const seg=(x2-x1)/n;for(let i=0;i<n;i++){const xb=x1+seg*(i+1),dir=i%2?amp:-amp;c.quadraticCurveTo(x1+seg*(i+.5),y+dir,xb,y);}c.stroke();}
+function SCAL(c,x1,y,x2,n,depth){c.beginPath();c.moveTo(x1,y);const seg=(x2-x1)/n;for(let i=0;i<n;i++){const xb=x1+seg*(i+1);c.quadraticCurveTo(x1+seg*(i+.5),y+depth,xb,y);}c.stroke();}
+const PI=Math.PI;
+
+const SUBJECTS=[
+{"id": "peixe", "nome": "Peixe", "emoji": "🐠", "cat": "Animais", "steps": [{"t": "Um corpo oval.", "p": ["M70 120 C 70 90 112 76 152 90 C 174 98 184 108 190 120 C 184 132 174 142 152 150 C 112 164 70 150 70 120 Z"]}, {"t": "A cauda atrás.", "p": ["M70 120 L38 94 L46 120 L38 146 Z"]}, {"t": "As barbatanas.", "p": ["M108 84 C 116 64 134 64 142 82", "M108 156 C 116 176 134 176 142 158"]}, {"t": "O olho e a guelra.", "p": ["M161.0 110.0 a7.0 7.0 0 1 0 14.0 0 a7.0 7.0 0 1 0 -14.0 0", {"d": "M166.0 111.0 a3.0 3.0 0 1 0 6.0 0 a3.0 3.0 0 1 0 -6.0 0", "f": 1}, "M150 94 C 140 110 140 130 150 146"]}, {"t": "A boca e escamas.", "p": ["M186 124 C 181 127 181 131 185 134", "M120 108 C 128 116 128 124 120 132", "M134 104 C 142 114 142 126 134 136"]}]},
+{"id": "gato", "nome": "Gato", "emoji": "🐱", "cat": "Animais", "steps": [{"t": "O corpo.", "p": ["M78 214 C 66 150 86 120 120 120 C 154 120 174 150 162 214 Z"]}, {"t": "As patinhas e o rabo.", "p": ["M87.0 212.0 a15.0 12.0 0 1 0 30.0 0 a15.0 12.0 0 1 0 -30.0 0", "M123.0 212.0 a15.0 12.0 0 1 0 30.0 0 a15.0 12.0 0 1 0 -30.0 0", "M160 198 C 202 196 208 150 184 136"]}, {"t": "A cabeça.", "p": ["M120 56 C 88 56 70 80 70 106 C 70 132 92 150 120 150 C 148 150 170 132 170 106 C 170 80 152 56 120 56 Z"]}, {"t": "As orelhas.", "p": ["M86 72 C 80 44 82 32 90 28 C 102 38 112 56 114 72 Z", "M154 72 C 160 44 158 32 150 28 C 138 38 128 56 126 72 Z"]}, {"t": "O rostinho e bigodes.", "p": [{"d": "M98.0 100.0 a6.0 6.0 0 1 0 12.0 0 a6.0 6.0 0 1 0 -12.0 0", "f": 1}, {"d": "M130.0 100.0 a6.0 6.0 0 1 0 12.0 0 a6.0 6.0 0 1 0 -12.0 0", "f": 1}, {"d": "M113.0 116.0 L127.0 116.0 L120.0 124.0 Z", "f": 1}, "M120 124 C 120 132 112 134 106 129", "M120 124 C 120 132 128 134 134 129", "M98.0 110.0 L66.0 106.0", "M98.0 118.0 L64.0 118.0", "M142.0 110.0 L174.0 106.0", "M142.0 118.0 L176.0 118.0"]}]},
+{"id": "cachorro", "nome": "Cachorro", "emoji": "🐶", "cat": "Animais", "steps": [{"t": "O corpo.", "p": ["M80 216 C 66 156 88 126 120 126 C 152 126 166 156 152 216 Z"]}, {"t": "As patinhas e o rabo.", "p": ["M85.0 214.0 a15.0 11.0 0 1 0 30.0 0 a15.0 11.0 0 1 0 -30.0 0", "M125.0 214.0 a15.0 11.0 0 1 0 30.0 0 a15.0 11.0 0 1 0 -30.0 0", "M152 198 C 182 202 190 170 176 156"]}, {"t": "A cabeça.", "p": ["M120 64 C 90 64 72 88 72 114 C 72 140 94 158 120 158 C 146 158 168 140 168 114 C 168 88 150 64 120 64 Z"]}, {"t": "As orelhas caídas.", "p": ["M82 90 C 56 94 52 142 76 152 C 84 128 84 104 88 92 Z", "M158 90 C 184 94 188 142 164 152 C 156 128 156 104 152 92 Z"]}, {"t": "O focinho e o rosto.", "p": ["M96.0 134.0 a24.0 18.0 0 1 0 48.0 0 a24.0 18.0 0 1 0 -48.0 0", {"d": "M113.0 124.0 a7.0 7.0 0 1 0 14.0 0 a7.0 7.0 0 1 0 -14.0 0", "f": 1}, {"d": "M99.0 106.0 a5.0 5.0 0 1 0 10.0 0 a5.0 5.0 0 1 0 -10.0 0", "f": 1}, {"d": "M131.0 106.0 a5.0 5.0 0 1 0 10.0 0 a5.0 5.0 0 1 0 -10.0 0", "f": 1}, "M120 142 C 120 152 110 152 106 147", "M120 142 C 120 152 130 152 134 147"]}]},
+{"id": "coelho", "nome": "Coelho", "emoji": "🐰", "cat": "Animais", "steps": [{"t": "O corpo.", "p": ["M88 214 C 76 162 94 134 120 134 C 146 134 164 162 152 214 Z"]}, {"t": "As patinhas.", "p": ["M85.0 212.0 a15.0 11.0 0 1 0 30.0 0 a15.0 11.0 0 1 0 -30.0 0", "M125.0 212.0 a15.0 11.0 0 1 0 30.0 0 a15.0 11.0 0 1 0 -30.0 0"]}, {"t": "As orelhas compridas.", "p": ["M106 78 C 94 38 98 18 106 14 C 116 20 118 50 116 80 Z", "M134 78 C 146 38 142 18 134 14 C 124 20 122 50 124 80 Z"]}, {"t": "A cabeça.", "p": ["M120 64 C 90 64 72 88 72 114 C 72 140 94 158 120 158 C 146 158 168 140 168 114 C 168 88 150 64 120 64 Z"]}, {"t": "O rostinho e bigodes.", "p": [{"d": "M98.0 112.0 a6.0 6.0 0 1 0 12.0 0 a6.0 6.0 0 1 0 -12.0 0", "f": 1}, {"d": "M130.0 112.0 a6.0 6.0 0 1 0 12.0 0 a6.0 6.0 0 1 0 -12.0 0", "f": 1}, {"d": "M115.0 126.0 L125.0 126.0 L120.0 131.0 Z", "f": 1}, "M120.0 131.0 L120.0 138.0", "M120 138 C 114 144 108 142 106 138", "M120 138 C 126 144 132 142 134 138", "M90.0 118.0 L66.0 114.0", "M90.0 126.0 L64.0 126.0", "M150.0 118.0 L174.0 114.0", "M150.0 126.0 L176.0 126.0"]}]},
+{"id": "tartaruga", "nome": "Tartaruga", "emoji": "🐢", "cat": "Animais", "steps": [{"t": "O casco.", "p": ["M52 152 C 52 94 188 94 188 152 Z"]}, {"t": "A cabeça de um lado.", "p": ["M188 148 C 206 142 222 150 220 166 C 218 180 202 184 190 176 Z"]}, {"t": "Quatro patinhas.", "p": ["M60.0 160.0 a20.0 12.0 0 1 0 40.0 0 a20.0 12.0 0 1 0 -40.0 0", "M140.0 160.0 a20.0 12.0 0 1 0 40.0 0 a20.0 12.0 0 1 0 -40.0 0"]}, {"t": "As placas do casco.", "p": ["M70 134 C 120 118 120 118 170 134", "M120.0 100.0 L120.0 152.0", "M86 108 C 96 128 96 140 90 152", "M154 108 C 144 128 144 140 150 152"]}, {"t": "Olho e sorriso.", "p": [{"d": "M201.0 158.0 a3.0 3.0 0 1 0 6.0 0 a3.0 3.0 0 1 0 -6.0 0", "f": 1}, "M196 170 C 202 174 210 172 212 167"]}]},
+{"id": "pinguim", "nome": "Pinguim", "emoji": "🐧", "cat": "Animais", "steps": [{"t": "O corpo.", "p": ["M120 58 C 80 58 74 120 80 170 C 84 205 100 216 120 216 C 140 216 156 205 160 170 C 166 120 160 58 120 58 Z"]}, {"t": "A barriga.", "p": ["M120 92 C 96 92 92 140 96 172 C 100 198 110 206 120 206 C 130 206 140 198 144 172 C 148 140 144 92 120 92 Z"]}, {"t": "Olhos e bico.", "p": [{"d": "M104.0 96.0 a4.0 4.0 0 1 0 8.0 0 a4.0 4.0 0 1 0 -8.0 0", "f": 1}, {"d": "M128.0 96.0 a4.0 4.0 0 1 0 8.0 0 a4.0 4.0 0 1 0 -8.0 0", "f": 1}, {"d": "M112.0 108.0 L128.0 108.0 L120.0 120.0 Z", "f": 1}]}, {"t": "As asas.", "p": ["M80 118 C 60 130 58 170 74 188", "M160 118 C 180 130 182 170 166 188"]}, {"t": "Os pezinhos.", "p": ["M104 214 C 96 226 112 230 118 218", "M136 214 C 144 226 128 230 122 218"]}]},
+{"id": "coruja", "nome": "Coruja", "emoji": "🦉", "cat": "Animais", "steps": [{"t": "O corpo.", "p": ["M120 66 C 82 66 70 110 72 150 C 74 192 96 210 120 210 C 144 210 166 192 168 150 C 170 110 158 66 120 66 Z"]}, {"t": "Dois olhos grandes.", "p": ["M74.0 118.0 a26.0 26.0 0 1 0 52.0 0 a26.0 26.0 0 1 0 -52.0 0", "M114.0 118.0 a26.0 26.0 0 1 0 52.0 0 a26.0 26.0 0 1 0 -52.0 0"]}, {"t": "As pupilas e o bico.", "p": [{"d": "M91.0 120.0 a9.0 9.0 0 1 0 18.0 0 a9.0 9.0 0 1 0 -18.0 0", "f": 1}, {"d": "M131.0 120.0 a9.0 9.0 0 1 0 18.0 0 a9.0 9.0 0 1 0 -18.0 0", "f": 1}, {"d": "M112.0 134.0 L128.0 134.0 L120.0 150.0 Z", "f": 1}]}, {"t": "Os tufos de penas.", "p": ["M86 84 C 80 58 94 52 102 66", "M154 84 C 160 58 146 52 138 66"]}, {"t": "As asas e os pés.", "p": ["M74 130 C 56 150 58 186 80 198", "M166 130 C 184 150 182 186 160 198", "M106.0 210.0 L104.0 224.0", "M96.0 224.0 L114.0 224.0", "M134.0 210.0 L136.0 224.0", "M126.0 224.0 L144.0 224.0"]}]},
+{"id": "borboleta", "nome": "Borboleta", "emoji": "🦋", "cat": "Animais", "steps": [{"t": "Um corpo fino no meio.", "p": ["M111.0 122.0 a9.0 58.0 0 1 0 18.0 0 a9.0 58.0 0 1 0 -18.0 0"]}, {"t": "As asas de cima.", "p": ["M112 92 C 72 52 50 100 70 122 C 86 138 106 122 112 108 Z", "M128 92 C 168 52 190 100 170 122 C 154 138 134 122 128 108 Z"]}, {"t": "As asas de baixo.", "p": ["M112 132 C 82 142 74 186 102 192 C 114 194 116 160 114 140 Z", "M128 132 C 158 142 166 186 138 192 C 126 194 124 160 126 140 Z"]}, {"t": "As antenas.", "p": ["M116 70 C 108 48 96 44 90 48", "M124 70 C 132 48 144 44 150 48", {"d": "M86.0 47.0 a3.0 3.0 0 1 0 6.0 0 a3.0 3.0 0 1 0 -6.0 0", "f": 1}, {"d": "M148.0 47.0 a3.0 3.0 0 1 0 6.0 0 a3.0 3.0 0 1 0 -6.0 0", "f": 1}]}, {"t": "Enfeites nas asas.", "p": ["M76.0 100.0 a8.0 8.0 0 1 0 16.0 0 a8.0 8.0 0 1 0 -16.0 0", "M148.0 100.0 a8.0 8.0 0 1 0 16.0 0 a8.0 8.0 0 1 0 -16.0 0", "M92.0 166.0 a6.0 6.0 0 1 0 12.0 0 a6.0 6.0 0 1 0 -12.0 0", "M136.0 166.0 a6.0 6.0 0 1 0 12.0 0 a6.0 6.0 0 1 0 -12.0 0"]}]},
+{"id": "joaninha", "nome": "Joaninha", "emoji": "🐞", "cat": "Animais", "steps": [{"t": "Um corpo oval.", "p": ["M48.0 150.0 a72.0 60.0 0 1 0 144.0 0 a72.0 60.0 0 1 0 -144.0 0"]}, {"t": "A cabeça e a linha do meio.", "p": ["M92 102 C 94 82 146 82 148 102 Z", "M120.0 102.0 L120.0 208.0"]}, {"t": "As bolinhas.", "p": [{"d": "M83.0 135.0 a9.0 9.0 0 1 0 18.0 0 a9.0 9.0 0 1 0 -18.0 0", "f": 1}, {"d": "M139.0 135.0 a9.0 9.0 0 1 0 18.0 0 a9.0 9.0 0 1 0 -18.0 0", "f": 1}, {"d": "M79.0 175.0 a9.0 9.0 0 1 0 18.0 0 a9.0 9.0 0 1 0 -18.0 0", "f": 1}, {"d": "M143.0 175.0 a9.0 9.0 0 1 0 18.0 0 a9.0 9.0 0 1 0 -18.0 0", "f": 1}]}, {"t": "As anteninhas.", "p": ["M106 90 C 100 74 92 70 86 72", "M134 90 C 140 74 148 70 154 72", {"d": "M80.0 71.0 a4.0 4.0 0 1 0 8.0 0 a4.0 4.0 0 1 0 -8.0 0", "f": 1}, {"d": "M152.0 71.0 a4.0 4.0 0 1 0 8.0 0 a4.0 4.0 0 1 0 -8.0 0", "f": 1}]}, {"t": "As perninhas.", "p": ["M52.0 140.0 L34.0 134.0", "M50.0 155.0 L32.0 155.0", "M50.0 170.0 L32.0 176.0", "M188.0 140.0 L206.0 134.0", "M190.0 155.0 L208.0 155.0", "M190.0 170.0 L208.0 176.0"]}]},
+{"id": "baleia", "nome": "Baleia", "emoji": "🐳", "cat": "Animais", "steps": [{"t": "O corpo.", "p": ["M60 140 C 60 102 110 92 150 100 C 184 107 200 124 206 144 C 196 164 150 172 110 170 C 80 168 60 160 60 140 Z"]}, {"t": "A cauda.", "p": ["M198 134 C 214 118 226 116 232 108 C 226 128 232 142 230 152 C 220 142 208 148 200 150 Z"]}, {"t": "A boca.", "p": ["M64 150 C 90 168 120 168 150 158"]}, {"t": "O olho e o jato.", "p": [{"d": "M92.0 128.0 a4.0 4.0 0 1 0 8.0 0 a4.0 4.0 0 1 0 -8.0 0", "f": 1}, "M110 92 C 108 72 100 64 96 58", "M110 92 C 118 72 126 64 130 58"]}, {"t": "Listras na barriga.", "p": ["M100.0 160.0 L100.0 172.0", "M125.0 162.0 L125.0 174.0", "M150.0 158.0 L150.0 170.0"]}]},
+{"id": "leao", "nome": "Leão", "emoji": "🦁", "cat": "Animais", "steps": [{"t": "A juba.", "p": ["M120.0 42.0 Q146.2 30.8 162.2 54.4 Q190.3 59.1 191.0 87.6 Q212.1 106.8 197.2 131.1 Q204.6 158.6 178.9 171.1 Q170.3 198.2 142.0 194.8 Q120.0 213.0 98.0 194.8 Q69.7 198.2 61.1 171.1 Q35.4 158.6 42.8 131.1 Q27.9 106.8 49.0 87.6 Q49.7 59.1 77.8 54.4 Q93.8 30.8 120.0 42.0 Z"]}, {"t": "O rosto.", "p": ["M66.0 122.0 a54.0 54.0 0 1 0 108.0 0 a54.0 54.0 0 1 0 -108.0 0"]}, {"t": "As orelhas.", "p": ["M65.0 82.0 a15.0 15.0 0 1 0 30.0 0 a15.0 15.0 0 1 0 -30.0 0", "M145.0 82.0 a15.0 15.0 0 1 0 30.0 0 a15.0 15.0 0 1 0 -30.0 0"]}, {"t": "Olhos e focinho.", "p": [{"d": "M96.0 112.0 a6.0 6.0 0 1 0 12.0 0 a6.0 6.0 0 1 0 -12.0 0", "f": 1}, {"d": "M132.0 112.0 a6.0 6.0 0 1 0 12.0 0 a6.0 6.0 0 1 0 -12.0 0", "f": 1}, {"d": "M112.0 132.0 a8.0 8.0 0 1 0 16.0 0 a8.0 8.0 0 1 0 -16.0 0", "f": 1}]}, {"t": "O nariz e a boca.", "p": ["M120 140 C 120 152 108 154 100 148", "M120 140 C 120 152 132 154 140 148", "M70.0 118.0 L100.0 122.0", "M170.0 118.0 L140.0 122.0"]}]},
+{"id": "elefante", "nome": "Elefante", "emoji": "🐘", "cat": "Animais", "steps": [{"t": "A cabeça grande.", "p": ["M40.0 110.0 a78.0 78.0 0 1 0 156.0 0 a78.0 78.0 0 1 0 -156.0 0"]}, {"t": "A tromba.", "p": ["M106 176 C 96 212 122 236 152 224 C 142 216 138 200 142 188"]}, {"t": "As orelhas grandes.", "p": ["M58 86 C 26 92 22 158 60 172 C 70 140 72 108 78 92 Z", "M178 86 C 210 92 214 158 176 172 C 166 140 164 108 158 92 Z"]}, {"t": "Os olhos.", "p": [{"d": "M90.0 102.0 a6.0 6.0 0 1 0 12.0 0 a6.0 6.0 0 1 0 -12.0 0", "f": 1}, {"d": "M134.0 102.0 a6.0 6.0 0 1 0 12.0 0 a6.0 6.0 0 1 0 -12.0 0", "f": 1}]}, {"t": "As presas e detalhes.", "p": ["M110 188 L104 214", "M150 182 L158 206"]}]},
+{"id": "macaco", "nome": "Macaco", "emoji": "🐵", "cat": "Animais", "steps": [{"t": "A cabeça.", "p": ["M46.0 112.0 a74.0 74.0 0 1 0 148.0 0 a74.0 74.0 0 1 0 -148.0 0"]}, {"t": "O rosto.", "p": ["M120 94 C 90 94 82 152 120 160 C 158 152 150 94 120 94 Z"]}, {"t": "As orelhas.", "p": ["M28.0 112.0 a24.0 24.0 0 1 0 48.0 0 a24.0 24.0 0 1 0 -48.0 0", "M164.0 112.0 a24.0 24.0 0 1 0 48.0 0 a24.0 24.0 0 1 0 -48.0 0"]}, {"t": "Olhos, nariz e boca.", "p": [{"d": "M96.0 118.0 a8.0 8.0 0 1 0 16.0 0 a8.0 8.0 0 1 0 -16.0 0", "f": 1}, {"d": "M128.0 118.0 a8.0 8.0 0 1 0 16.0 0 a8.0 8.0 0 1 0 -16.0 0", "f": 1}, {"d": "M109.0 140.0 a3.0 3.0 0 1 0 6.0 0 a3.0 3.0 0 1 0 -6.0 0", "f": 1}, {"d": "M125.0 140.0 a3.0 3.0 0 1 0 6.0 0 a3.0 3.0 0 1 0 -6.0 0", "f": 1}, "M104 148 C 112 160 128 160 136 148"]}, {"t": "O topete.", "p": ["M100 46 C 112 32 128 32 140 46"]}]},
+{"id": "sapo", "nome": "Sapo", "emoji": "🐸", "cat": "Animais", "steps": [{"t": "O corpo.", "p": ["M22.0 152.0 a98.0 70.0 0 1 0 196.0 0 a98.0 70.0 0 1 0 -196.0 0"]}, {"t": "Os olhos em cima.", "p": ["M56.0 98.0 a30.0 30.0 0 1 0 60.0 0 a30.0 30.0 0 1 0 -60.0 0", "M124.0 98.0 a30.0 30.0 0 1 0 60.0 0 a30.0 30.0 0 1 0 -60.0 0"]}, {"t": "As pupilas.", "p": [{"d": "M74.0 100.0 a12.0 12.0 0 1 0 24.0 0 a12.0 12.0 0 1 0 -24.0 0", "f": 1}, {"d": "M142.0 100.0 a12.0 12.0 0 1 0 24.0 0 a12.0 12.0 0 1 0 -24.0 0", "f": 1}]}, {"t": "A boca bem larga.", "p": ["M58 150 C 90 192 150 192 182 150"]}, {"t": "As patinhas.", "p": ["M66 214 C 54 226 46 214 56 206", "M94 220 C 86 232 76 224 82 214", "M174 214 C 186 226 194 214 184 206", "M146 220 C 154 232 164 224 158 214"]}]},
+{"id": "porquinho", "nome": "Porquinho", "emoji": "🐷", "cat": "Animais", "steps": [{"t": "O corpo.", "p": ["M80 216 C 66 156 88 126 120 126 C 152 126 166 156 152 216 Z"]}, {"t": "As patinhas.", "p": ["M85.0 214.0 a15.0 11.0 0 1 0 30.0 0 a15.0 11.0 0 1 0 -30.0 0", "M125.0 214.0 a15.0 11.0 0 1 0 30.0 0 a15.0 11.0 0 1 0 -30.0 0"]}, {"t": "A cabeça.", "p": ["M120 64 C 90 64 72 88 72 114 C 72 140 94 158 120 158 C 146 158 168 140 168 114 C 168 88 150 64 120 64 Z"]}, {"t": "As orelhas.", "p": ["M84 80 C 74 56 82 48 92 52 C 96 64 98 76 100 84 Z", "M156 80 C 166 56 158 48 148 52 C 144 64 142 76 140 84 Z"]}, {"t": "O focinho e o rosto.", "p": ["M96.0 126.0 a24.0 17.0 0 1 0 48.0 0 a24.0 17.0 0 1 0 -48.0 0", {"d": "M109.0 126.0 a3.0 3.0 0 1 0 6.0 0 a3.0 3.0 0 1 0 -6.0 0", "f": 1}, {"d": "M125.0 126.0 a3.0 3.0 0 1 0 6.0 0 a3.0 3.0 0 1 0 -6.0 0", "f": 1}, {"d": "M95.0 106.0 a5.0 5.0 0 1 0 10.0 0 a5.0 5.0 0 1 0 -10.0 0", "f": 1}, {"d": "M135.0 106.0 a5.0 5.0 0 1 0 10.0 0 a5.0 5.0 0 1 0 -10.0 0", "f": 1}, "M104 146 C 120 156 136 146"]}]},
+{"id": "pintinho", "nome": "Pintinho", "emoji": "🐤", "cat": "Animais", "steps": [{"t": "O corpo.", "p": ["M54.0 170.0 a66.0 66.0 0 1 0 132.0 0 a66.0 66.0 0 1 0 -132.0 0"]}, {"t": "A cabeça.", "p": ["M76.0 100.0 a44.0 44.0 0 1 0 88.0 0 a44.0 44.0 0 1 0 -88.0 0"]}, {"t": "O bico e os olhos.", "p": [{"d": "M120.0 96.0 L150.0 108.0 L120.0 120.0 Z", "f": 1}, {"d": "M103.0 92.0 a5.0 5.0 0 1 0 10.0 0 a5.0 5.0 0 1 0 -10.0 0", "f": 1}, {"d": "M121.0 92.0 a5.0 5.0 0 1 0 10.0 0 a5.0 5.0 0 1 0 -10.0 0", "f": 1}]}, {"t": "As asinhas.", "p": ["M58 165 C 40 180 44 206 64 212", "M182 165 C 200 180 196 206 176 212"]}, {"t": "Os pezinhos e o topete.", "p": ["M104.0 230.0 L104.0 250.0", "M92.0 250.0 L116.0 250.0", "M136.0 230.0 L136.0 250.0", "M124.0 250.0 L148.0 250.0", "M120.0 58.0 L120.0 40.0", "M110.0 46.0 L120.0 38.0", "M130.0 46.0 L120.0 38.0"]}]},
+{"id": "abelha", "nome": "Abelha", "emoji": "🐝", "cat": "Animais", "steps": [{"t": "O corpo.", "p": ["M62.0 144.0 a70.0 46.0 0 1 0 140.0 0 a70.0 46.0 0 1 0 -140.0 0"]}, {"t": "A cabeça.", "p": ["M28.0 140.0 a30.0 30.0 0 1 0 60.0 0 a30.0 30.0 0 1 0 -60.0 0"]}, {"t": "As asas.", "p": ["M90.0 88.0 a26.0 15.0 0 1 0 52.0 0 a26.0 15.0 0 1 0 -52.0 0", "M126.0 86.0 a26.0 15.0 0 1 0 52.0 0 a26.0 15.0 0 1 0 -52.0 0"]}, {"t": "As listras.", "p": ["M112.0 104.0 L112.0 184.0", "M146.0 102.0 L146.0 186.0", "M178.0 116.0 L178.0 172.0"]}, {"t": "Olhos, antenas e ferrão.", "p": [{"d": "M45.0 132.0 a5.0 5.0 0 1 0 10.0 0 a5.0 5.0 0 1 0 -10.0 0", "f": 1}, {"d": "M61.0 132.0 a5.0 5.0 0 1 0 10.0 0 a5.0 5.0 0 1 0 -10.0 0", "f": 1}, "M50.0 114.0 L42.0 94.0", "M66.0 112.0 L74.0 92.0", {"d": "M202.0 144.0 L224.0 144.0 L212.0 156.0 Z", "f": 1}]}]},
+{"id": "caranguejo", "nome": "Caranguejo", "emoji": "🦀", "cat": "Animais", "steps": [{"t": "O corpo.", "p": ["M26.0 160.0 a94.0 54.0 0 1 0 188.0 0 a94.0 54.0 0 1 0 -188.0 0"]}, {"t": "Os olhos em hastes.", "p": ["M98.0 112.0 L92.0 78.0", {"d": "M81.0 72.0 a9.0 9.0 0 1 0 18.0 0 a9.0 9.0 0 1 0 -18.0 0", "f": 1}, "M142.0 112.0 L148.0 78.0", {"d": "M141.0 72.0 a9.0 9.0 0 1 0 18.0 0 a9.0 9.0 0 1 0 -18.0 0", "f": 1}]}, {"t": "As duas garras.", "p": ["M18.0 150.0 a24.0 24.0 0 1 0 48.0 0 a24.0 24.0 0 1 0 -48.0 0", "M174.0 150.0 a24.0 24.0 0 1 0 48.0 0 a24.0 24.0 0 1 0 -48.0 0", "M30.0 142.0 L52.0 150.0", "M190.0 142.0 L210.0 142.0"]}, {"t": "As perninhas.", "p": ["M34.0 152.0 L14.0 142.0", "M36.0 166.0 L14.0 166.0", "M38.0 180.0 L16.0 190.0", "M206.0 152.0 L226.0 142.0", "M204.0 166.0 L226.0 166.0", "M202.0 180.0 L224.0 190.0"]}, {"t": "A boca sorrindo.", "p": ["M98 178 C 110 190 130 190 142 178"]}]},
+{"id": "polvo", "nome": "Polvo", "emoji": "🐙", "cat": "Animais", "steps": [{"t": "A cabeça.", "p": ["M120 72 C 78 72 66 128 72 160 C 76 184 96 196 120 196 C 144 196 164 184 168 160 C 174 128 162 72 120 72 Z"]}, {"t": "Dois olhos.", "p": ["M84.0 130.0 a16.0 16.0 0 1 0 32.0 0 a16.0 16.0 0 1 0 -32.0 0", "M124.0 130.0 a16.0 16.0 0 1 0 32.0 0 a16.0 16.0 0 1 0 -32.0 0"]}, {"t": "As pupilas e o sorriso.", "p": [{"d": "M94.0 133.0 a6.0 6.0 0 1 0 12.0 0 a6.0 6.0 0 1 0 -12.0 0", "f": 1}, {"d": "M134.0 133.0 a6.0 6.0 0 1 0 12.0 0 a6.0 6.0 0 1 0 -12.0 0", "f": 1}, "M100 168 C 112 180 128 180 140 168"]}, {"t": "Os tentáculos.", "p": ["M78 190 C 58 212 70 238 86 240", "M104 195 C 96 224 108 238 118 240", "M136 195 C 144 224 132 238 122 240", "M162 190 C 182 212 170 238 154 240"]}, {"t": "As ventosas.", "p": [{"d": "M76.0 220.0 a4.0 4.0 0 1 0 8.0 0 a4.0 4.0 0 1 0 -8.0 0", "f": 1}, {"d": "M104.0 228.0 a4.0 4.0 0 1 0 8.0 0 a4.0 4.0 0 1 0 -8.0 0", "f": 1}, {"d": "M128.0 228.0 a4.0 4.0 0 1 0 8.0 0 a4.0 4.0 0 1 0 -8.0 0", "f": 1}, {"d": "M156.0 220.0 a4.0 4.0 0 1 0 8.0 0 a4.0 4.0 0 1 0 -8.0 0", "f": 1}]}]},
+{"id": "estrela", "nome": "Estrela", "emoji": "⭐", "cat": "Fantasia", "steps": [{"t": "Uma estrela de 5 pontas.", "p": ["M120.0 30.0 L142.3 87.3 L203.7 90.8 L156.1 129.7 L171.7 189.2 L120.0 156.0 L68.3 189.2 L83.9 129.7 L36.3 90.8 L97.7 87.3 Z"]}, {"t": "Dois olhinhos.", "p": [{"d": "M94.0 116.0 a6.0 6.0 0 1 0 12.0 0 a6.0 6.0 0 1 0 -12.0 0", "f": 1}, {"d": "M134.0 116.0 a6.0 6.0 0 1 0 12.0 0 a6.0 6.0 0 1 0 -12.0 0", "f": 1}]}, {"t": "Um sorriso.", "p": ["M100 134 C 112 150 128 150 140 134"]}, {"t": "Bochechas.", "p": ["M79.0 138.0 a7.0 7.0 0 1 0 14.0 0 a7.0 7.0 0 1 0 -14.0 0", "M147.0 138.0 a7.0 7.0 0 1 0 14.0 0 a7.0 7.0 0 1 0 -14.0 0"]}, {"t": "Estrelinhas em volta.", "p": ["M41.0 70.0 L59.0 70.0", "M50.0 61.0 L50.0 79.0", "M187.0 80.0 L205.0 80.0", "M196.0 71.0 L196.0 89.0", "M192.0 190.0 L208.0 190.0", "M200.0 182.0 L200.0 198.0"]}]},
+{"id": "coracao", "nome": "Coração", "emoji": "❤️", "cat": "Fantasia", "steps": [{"t": "A forma do coração.", "p": ["M120 200 C 54 150 56 82 104 82 C 116 82 120 92 120 100 C 120 92 124 82 136 82 C 184 82 186 150 120 200 Z"]}, {"t": "Um brilho.", "p": ["M96 112 C 90 122 90 134 98 144"]}, {"t": "Dois olhos.", "p": [{"d": "M98.0 130.0 a6.0 6.0 0 1 0 12.0 0 a6.0 6.0 0 1 0 -12.0 0", "f": 1}, {"d": "M130.0 130.0 a6.0 6.0 0 1 0 12.0 0 a6.0 6.0 0 1 0 -12.0 0", "f": 1}]}, {"t": "Um sorriso.", "p": ["M104 148 C 114 160 126 160 136 148"]}, {"t": "Bochechas.", "p": ["M84.0 146.0 a6.0 6.0 0 1 0 12.0 0 a6.0 6.0 0 1 0 -12.0 0", "M144.0 146.0 a6.0 6.0 0 1 0 12.0 0 a6.0 6.0 0 1 0 -12.0 0"]}]},
+{"id": "coroa", "nome": "Coroa", "emoji": "👑", "cat": "Fantasia", "steps": [{"t": "A base.", "p": ["M76.0 180.0 h88.0 a8.0 8.0 0 0 1 8.0 8.0 v24.0 a8.0 8.0 0 0 1 -8.0 8.0 h-88.0 a8.0 8.0 0 0 1 -8.0 -8.0 v-24.0 a8.0 8.0 0 0 1 8.0 -8.0 Z"]}, {"t": "Os picos.", "p": ["M68.0 180.0 L82.0 108.0 L104.0 154.0 L120.0 98.0 L136.0 154.0 L158.0 108.0 L172.0 180.0"]}, {"t": "Bolinhas nas pontas.", "p": [{"d": "M74.0 102.0 a8.0 8.0 0 1 0 16.0 0 a8.0 8.0 0 1 0 -16.0 0", "f": 1}, {"d": "M111.0 92.0 a9.0 9.0 0 1 0 18.0 0 a9.0 9.0 0 1 0 -18.0 0", "f": 1}, {"d": "M150.0 102.0 a8.0 8.0 0 1 0 16.0 0 a8.0 8.0 0 1 0 -16.0 0", "f": 1}]}, {"t": "Joias na base.", "p": ["M87.0 200.0 a7.0 7.0 0 1 0 14.0 0 a7.0 7.0 0 1 0 -14.0 0", "M113.0 200.0 a7.0 7.0 0 1 0 14.0 0 a7.0 7.0 0 1 0 -14.0 0", "M139.0 200.0 a7.0 7.0 0 1 0 14.0 0 a7.0 7.0 0 1 0 -14.0 0"]}, {"t": "Brilhos.", "p": ["M43.0 150.0 L61.0 150.0", "M52.0 141.0 L52.0 159.0", "M179.0 150.0 L197.0 150.0", "M188.0 141.0 L188.0 159.0"]}]},
+{"id": "unicornio", "nome": "Unicórnio", "emoji": "🦄", "cat": "Fantasia", "steps": [{"t": "A cabeça.", "p": ["M120 80 C 86 80 70 108 72 138 C 74 168 96 186 120 186 C 144 186 166 168 168 138 C 170 108 154 80 120 80 Z"]}, {"t": "O focinho.", "p": ["M86.0 170.0 a34.0 22.0 0 1 0 68.0 0 a34.0 22.0 0 1 0 -68.0 0"]}, {"t": "O chifre.", "p": ["M108.0 78.0 L120.0 28.0 L132.0 78.0 Z", "M113.0 60.0 L127.0 62.0", "M115.0 48.0 L127.0 50.0"]}, {"t": "As orelhas e o olho.", "p": ["M86 92 C 78 66 86 60 94 66 C 98 78 96 88 96 94 Z", "M154 92 C 162 66 154 60 146 66 C 142 78 144 88 144 94 Z", {"d": "M96.0 124.0 a6.0 6.0 0 1 0 12.0 0 a6.0 6.0 0 1 0 -12.0 0", "f": 1}, {"d": "M132.0 124.0 a6.0 6.0 0 1 0 12.0 0 a6.0 6.0 0 1 0 -12.0 0", "f": 1}]}, {"t": "A crina.", "p": ["M86 86 C 60 98 58 140 80 162", "M152 82 C 182 94 186 142 162 166"]}]},
+{"id": "dragao", "nome": "Dragão", "emoji": "🐲", "cat": "Fantasia", "steps": [{"t": "A cabeça.", "p": ["M40.0 116.0 a66.0 66.0 0 1 0 132.0 0 a66.0 66.0 0 1 0 -132.0 0"]}, {"t": "O focinho e narinas.", "p": ["M28.0 132.0 a30.0 22.0 0 1 0 60.0 0 a30.0 22.0 0 1 0 -60.0 0", {"d": "M45.0 128.0 a3.0 3.0 0 1 0 6.0 0 a3.0 3.0 0 1 0 -6.0 0", "f": 1}, {"d": "M55.0 142.0 a3.0 3.0 0 1 0 6.0 0 a3.0 3.0 0 1 0 -6.0 0", "f": 1}]}, {"t": "Os chifres e o olho.", "p": ["M96.0 54.0 L88.0 20.0 L112.0 52.0 Z", "M140.0 58.0 L160.0 30.0 L150.0 60.0 Z", {"d": "M84.0 104.0 a8.0 8.0 0 1 0 16.0 0 a8.0 8.0 0 1 0 -16.0 0", "f": 1}]}, {"t": "A asa atrás.", "p": ["M156 92 C 196 74 210 104 200 114 C 212 126 202 146 188 148 C 182 130 168 120 156 120 Z"]}, {"t": "Espinhos e dentinho.", "p": ["M146 66 L156 46 L164 70", "M170 88 L182 70 L188 92", {"d": "M46.0 146.0 L52.0 156.0 L58.0 146.0 Z", "f": 1}]}]},
+{"id": "fantasma", "nome": "Fantasma", "emoji": "👻", "cat": "Fantasia", "steps": [{"t": "O corpo.", "p": ["M60 180 C 60 110 90 70 120 70 C 150 70 180 110 180 180 C 170 170 162 186 152 180 C 144 174 136 188 128 182 C 120 176 112 188 104 182 C 96 176 88 188 78 180 C 70 174 66 186 60 180 Z"]}, {"t": "Os olhos.", "p": ["M89.0 120.0 a13.0 13.0 0 1 0 26.0 0 a13.0 13.0 0 1 0 -26.0 0", "M125.0 120.0 a13.0 13.0 0 1 0 26.0 0 a13.0 13.0 0 1 0 -26.0 0"]}, {"t": "As pupilas.", "p": [{"d": "M97.0 122.0 a5.0 5.0 0 1 0 10.0 0 a5.0 5.0 0 1 0 -10.0 0", "f": 1}, {"d": "M133.0 122.0 a5.0 5.0 0 1 0 10.0 0 a5.0 5.0 0 1 0 -10.0 0", "f": 1}]}, {"t": "A boca.", "p": ["M108.0 150.0 a12.0 16.0 0 1 0 24.0 0 a12.0 16.0 0 1 0 -24.0 0"]}, {"t": "Os bracinhos.", "p": ["M62 140 C 44 142 42 160 52 166", "M178 140 C 196 142 198 160 188 166"]}]},
+{"id": "arcoiris", "nome": "Arco-íris", "emoji": "🌈", "cat": "Fantasia", "steps": [{"t": "O primeiro arco.", "p": ["M30 200 A90 90 0 0 1 210 200"]}, {"t": "O segundo arco.", "p": ["M52 200 A68 68 0 0 1 188 200"]}, {"t": "O terceiro arco.", "p": ["M74 200 A46 46 0 0 1 166 200"]}, {"t": "As nuvens.", "p": ["M12.0 200.0 a22.0 22.0 0 1 0 44.0 0 a22.0 22.0 0 1 0 -44.0 0", "M40.0 202.0 a18.0 18.0 0 1 0 36.0 0 a18.0 18.0 0 1 0 -36.0 0", "M184.0 200.0 a22.0 22.0 0 1 0 44.0 0 a22.0 22.0 0 1 0 -44.0 0", "M164.0 202.0 a18.0 18.0 0 1 0 36.0 0 a18.0 18.0 0 1 0 -36.0 0"]}, {"t": "Um solzinho.", "p": ["M100.0 116.0 a20.0 20.0 0 1 0 40.0 0 a20.0 20.0 0 1 0 -40.0 0", "M120.0 88.0 L120.0 78.0", "M120.0 144.0 L120.0 154.0", "M92.0 116.0 L82.0 116.0", "M148.0 116.0 L158.0 116.0"]}]},
+{"id": "varinha", "nome": "Varinha", "emoji": "🪄", "cat": "Fantasia", "steps": [{"t": "Uma estrela em cima.", "p": ["M120.0 28.0 L132.9 60.2 L167.6 62.5 L140.9 84.8 L149.4 118.5 L120.0 100.0 L90.6 118.5 L99.1 84.8 L72.4 62.5 L107.1 60.2 Z"]}, {"t": "O cabo.", "p": ["M120.0 122.0 L120.0 220.0"]}, {"t": "Brilhos na estrela.", "p": ["M58.0 66.0 L74.0 66.0", "M66.0 58.0 L66.0 74.0", "M168.0 74.0 L184.0 74.0", "M176.0 66.0 L176.0 82.0"]}, {"t": "Listras no cabo.", "p": ["M110.0 150.0 L130.0 150.0", "M110.0 180.0 L130.0 180.0", "M110.0 210.0 L130.0 210.0"]}, {"t": "Mais estrelinhas.", "p": ["M51.0 150.0 L65.0 150.0", "M58.0 143.0 L58.0 157.0", "M177.0 180.0 L191.0 180.0", "M184.0 173.0 L184.0 187.0"]}]},
+{"id": "carro", "nome": "Carro", "emoji": "🚗", "cat": "Veículos", "steps": [{"t": "O corpo do carro.", "p": ["M56.0 120.0 h130.0 a18.0 18.0 0 0 1 18.0 18.0 v22.0 a18.0 18.0 0 0 1 -18.0 18.0 h-130.0 a18.0 18.0 0 0 1 -18.0 -18.0 v-22.0 a18.0 18.0 0 0 1 18.0 -18.0 Z"]}, {"t": "A cabine (teto).", "p": ["M74 120 L94 84 L158 84 L184 120 Z"]}, {"t": "Duas rodas.", "p": ["M56.0 180.0 a24.0 24.0 0 1 0 48.0 0 a24.0 24.0 0 1 0 -48.0 0", "M144.0 180.0 a24.0 24.0 0 1 0 48.0 0 a24.0 24.0 0 1 0 -48.0 0", "M71.0 180.0 a9.0 9.0 0 1 0 18.0 0 a9.0 9.0 0 1 0 -18.0 0", "M159.0 180.0 a9.0 9.0 0 1 0 18.0 0 a9.0 9.0 0 1 0 -18.0 0"]}, {"t": "Janelas e porta.", "p": ["M126.0 86.0 L126.0 118.0", "M100.0 100.0 L150.0 100.0"]}, {"t": "Faróis.", "p": [{"d": "M195.0 134.0 a5.0 5.0 0 1 0 10.0 0 a5.0 5.0 0 1 0 -10.0 0", "f": 1}, {"d": "M37.0 134.0 a5.0 5.0 0 1 0 10.0 0 a5.0 5.0 0 1 0 -10.0 0", "f": 1}]}]},
+{"id": "foguete", "nome": "Foguete", "emoji": "🚀", "cat": "Veículos", "steps": [{"t": "O corpo.", "p": ["M92 228 L92 120 C 92 72 120 46 120 46 C 120 46 148 72 148 120 L148 228 Z"]}, {"t": "A janela.", "p": ["M100.0 110.0 a20.0 20.0 0 1 0 40.0 0 a20.0 20.0 0 1 0 -40.0 0", "M109.0 110.0 a11.0 11.0 0 1 0 22.0 0 a11.0 11.0 0 1 0 -22.0 0"]}, {"t": "As asas.", "p": ["M92 180 L62 230 L92 212 Z", "M148 180 L178 230 L148 212 Z"]}, {"t": "O fogo.", "p": ["M100 230 C 104 268 116 288 120 288 C 124 288 136 268 140 230"]}, {"t": "Estrelinhas.", "p": ["M52.0 110.0 L68.0 110.0", "M60.0 102.0 L60.0 118.0", "M180.0 150.0 L196.0 150.0", "M188.0 142.0 L188.0 158.0", "M65.0 200.0 L79.0 200.0", "M72.0 193.0 L72.0 207.0"]}]},
+{"id": "barco", "nome": "Barco", "emoji": "⛵", "cat": "Veículos", "steps": [{"t": "O casco.", "p": ["M48 168 L192 168 L170 212 L70 212 Z"]}, {"t": "O mastro.", "p": ["M120.0 168.0 L120.0 54.0"]}, {"t": "A vela grande.", "p": ["M130 60 L130 158 L198 158 Z"]}, {"t": "A bandeira e a vela menor.", "p": ["M112 56 L112 158 L52 158 Z", "M120.0 48.0 L150.0 58.0 L120.0 68.0 Z"]}, {"t": "Ondas no mar.", "p": ["M40.0 228.0 Q53.3 218.0 66.7 228.0 Q80.0 238.0 93.3 228.0 Q106.7 218.0 120.0 228.0 Q133.3 238.0 146.7 228.0 Q160.0 218.0 173.3 228.0 Q186.7 238.0 200.0 228.0"]}]},
+{"id": "aviao", "nome": "Avião", "emoji": "✈️", "cat": "Veículos", "steps": [{"t": "O corpo.", "p": ["M24.0 120.0 a98.0 28.0 0 1 0 196.0 0 a98.0 28.0 0 1 0 -196.0 0"]}, {"t": "A asa grande embaixo.", "p": ["M104.0 140.0 L152.0 140.0 L120.0 186.0 Z"]}, {"t": "A cauda no fim.", "p": ["M42.0 120.0 L18.0 86.0 L52.0 104.0 Z", "M40.0 128.0 L16.0 140.0 L50.0 134.0 Z"]}, {"t": "As janelinhas.", "p": [{"d": "M98.0 114.0 a6.0 6.0 0 1 0 12.0 0 a6.0 6.0 0 1 0 -12.0 0", "f": 1}, {"d": "M122.0 114.0 a6.0 6.0 0 1 0 12.0 0 a6.0 6.0 0 1 0 -12.0 0", "f": 1}, {"d": "M146.0 114.0 a6.0 6.0 0 1 0 12.0 0 a6.0 6.0 0 1 0 -12.0 0", "f": 1}]}, {"t": "O nariz redondo.", "p": ["M196 108 C 210 112 212 128 198 132"]}]},
+{"id": "trem", "nome": "Trenzinho", "emoji": "🚂", "cat": "Veículos", "steps": [{"t": "O vagão.", "p": ["M50.0 110.0 h130.0 a10.0 10.0 0 0 1 10.0 10.0 v60.0 a10.0 10.0 0 0 1 -10.0 10.0 h-130.0 a10.0 10.0 0 0 1 -10.0 -10.0 v-60.0 a10.0 10.0 0 0 1 10.0 -10.0 Z"]}, {"t": "A frente e a chaminé.", "p": ["M198.0 130.0 h30.0 a8.0 8.0 0 0 1 8.0 8.0 v44.0 a8.0 8.0 0 0 1 -8.0 8.0 h-30.0 a8.0 8.0 0 0 1 -8.0 -8.0 v-44.0 a8.0 8.0 0 0 1 8.0 -8.0 Z", "M70.0 80.0 h18.0 a4.0 4.0 0 0 1 4.0 4.0 v24.0 a4.0 4.0 0 0 1 -4.0 4.0 h-18.0 a4.0 4.0 0 0 1 -4.0 -4.0 v-24.0 a4.0 4.0 0 0 1 4.0 -4.0 Z"]}, {"t": "As rodas.", "p": ["M58.0 200.0 a22.0 22.0 0 1 0 44.0 0 a22.0 22.0 0 1 0 -44.0 0", "M138.0 200.0 a22.0 22.0 0 1 0 44.0 0 a22.0 22.0 0 1 0 -44.0 0", "M196.0 200.0 a18.0 18.0 0 1 0 36.0 0 a18.0 18.0 0 1 0 -36.0 0"]}, {"t": "As janelas.", "p": ["M64.0 124.0 h26.0 a4.0 4.0 0 0 1 4.0 4.0 v24.0 a4.0 4.0 0 0 1 -4.0 4.0 h-26.0 a4.0 4.0 0 0 1 -4.0 -4.0 v-24.0 a4.0 4.0 0 0 1 4.0 -4.0 Z", "M114.0 124.0 h26.0 a4.0 4.0 0 0 1 4.0 4.0 v24.0 a4.0 4.0 0 0 1 -4.0 4.0 h-26.0 a4.0 4.0 0 0 1 -4.0 -4.0 v-24.0 a4.0 4.0 0 0 1 4.0 -4.0 Z"]}, {"t": "A fumaça.", "p": ["M67.0 62.0 a12.0 12.0 0 1 0 24.0 0 a12.0 12.0 0 1 0 -24.0 0", "M84.0 44.0 a16.0 16.0 0 1 0 32.0 0 a16.0 16.0 0 1 0 -32.0 0", "M106.0 30.0 a20.0 20.0 0 1 0 40.0 0 a20.0 20.0 0 1 0 -40.0 0"]}]},
+{"id": "bicicleta", "nome": "Bicicleta", "emoji": "🚲", "cat": "Veículos", "steps": [{"t": "As duas rodas.", "p": ["M26.0 172.0 a46.0 46.0 0 1 0 92.0 0 a46.0 46.0 0 1 0 -92.0 0", "M142.0 172.0 a46.0 46.0 0 1 0 92.0 0 a46.0 46.0 0 1 0 -92.0 0"]}, {"t": "O quadro.", "p": ["M72 172 L130 112 L172 172 Z", "M130.0 112.0 L130.0 172.0"]}, {"t": "O guidão e o selim.", "p": ["M172 172 L196 110 L222 110", "M130 112 L108 102 L82 106"]}, {"t": "Os pedais.", "p": ["M121.0 172.0 a9.0 9.0 0 1 0 18.0 0 a9.0 9.0 0 1 0 -18.0 0", "M130.0 172.0 L146.0 188.0", "M130.0 172.0 L114.0 156.0"]}, {"t": "Alguns raios.", "p": ["M72.0 126.0 L72.0 218.0", "M26.0 172.0 L118.0 172.0", "M188.0 126.0 L188.0 218.0", "M142.0 172.0 L234.0 172.0"]}]},
+{"id": "caminhao", "nome": "Caminhão", "emoji": "🚚", "cat": "Veículos", "steps": [{"t": "A carroceria.", "p": ["M42.0 108.0 h136.0 a8.0 8.0 0 0 1 8.0 8.0 v66.0 a8.0 8.0 0 0 1 -8.0 8.0 h-136.0 a8.0 8.0 0 0 1 -8.0 -8.0 v-66.0 a8.0 8.0 0 0 1 8.0 -8.0 Z"]}, {"t": "A cabine.", "p": ["M186 118 L186 190 L236 190 L236 150 L214 118 Z"]}, {"t": "As rodas.", "p": ["M58.0 200.0 a24.0 24.0 0 1 0 48.0 0 a24.0 24.0 0 1 0 -48.0 0", "M176.0 200.0 a24.0 24.0 0 1 0 48.0 0 a24.0 24.0 0 1 0 -48.0 0", "M73.0 200.0 a9.0 9.0 0 1 0 18.0 0 a9.0 9.0 0 1 0 -18.0 0", "M191.0 200.0 a9.0 9.0 0 1 0 18.0 0 a9.0 9.0 0 1 0 -18.0 0"]}, {"t": "A janela.", "p": ["M198.0 126.0 h22.0 a4.0 4.0 0 0 1 4.0 4.0 v16.0 a4.0 4.0 0 0 1 -4.0 4.0 h-22.0 a4.0 4.0 0 0 1 -4.0 -4.0 v-16.0 a4.0 4.0 0 0 1 4.0 -4.0 Z"]}, {"t": "Faróis e chão.", "p": [{"d": "M229.0 170.0 a5.0 5.0 0 1 0 10.0 0 a5.0 5.0 0 1 0 -10.0 0", "f": 1}, "M34.0 190.0 L236.0 190.0"]}]},
+{"id": "helicoptero", "nome": "Helicóptero", "emoji": "🚁", "cat": "Veículos", "steps": [{"t": "O corpo.", "p": ["M32.0 150.0 a78.0 52.0 0 1 0 156.0 0 a78.0 52.0 0 1 0 -156.0 0"]}, {"t": "A cauda.", "p": ["M180 140 L252 132 L252 150 L186 162 Z"]}, {"t": "A hélice de cima.", "p": ["M110.0 92.0 L110.0 104.0", "M38.0 92.0 L200.0 92.0"]}, {"t": "A hélice da cauda.", "p": ["M252.0 118.0 L268.0 106.0", "M252.0 146.0 L268.0 160.0"]}, {"t": "A janela e os pés.", "p": ["M70.0 146.0 a22.0 22.0 0 1 0 44.0 0 a22.0 22.0 0 1 0 -44.0 0", "M68.0 202.0 L162.0 202.0", "M82.0 190.0 L82.0 202.0", "M150.0 190.0 L150.0 202.0"]}]},
+{"id": "sorvete", "nome": "Sorvete", "emoji": "🍦", "cat": "Comida", "steps": [{"t": "A casquinha.", "p": ["M94 150 L146 150 L120 252 Z"]}, {"t": "Uma bola em cima.", "p": ["M90 150 A34 34 0 0 1 150 150"]}, {"t": "Mais uma bola.", "p": ["M84 122 A42 42 0 0 1 156 122"]}, {"t": "A cereja.", "p": ["M106.0 74.0 a14.0 14.0 0 1 0 28.0 0 a14.0 14.0 0 1 0 -28.0 0", "M120.0 60.0 L132.0 44.0"]}, {"t": "Risquinhos na casquinha.", "p": ["M104.0 170.0 L116.0 158.0", "M112.0 200.0 L142.0 170.0", "M124.0 228.0 L152.0 198.0"]}]},
+{"id": "cupcake", "nome": "Cupcake", "emoji": "🧁", "cat": "Comida", "steps": [{"t": "A forminha.", "p": ["M86 152 L154 152 L144 234 L96 234 Z"]}, {"t": "O creme.", "p": ["M86 152 A22 22 0 0 1 124 150 A20 20 0 0 1 158 152 L86 152 Z"]}, {"t": "A cereja.", "p": ["M108.0 100.0 a12.0 12.0 0 1 0 24.0 0 a12.0 12.0 0 1 0 -24.0 0", "M120.0 88.0 L130.0 74.0"]}, {"t": "Linhas na forminha.", "p": ["M106.0 157.0 L100.0 230.0", "M120.0 154.0 L120.0 232.0", "M134.0 157.0 L140.0 230.0"]}, {"t": "Confeitos.", "p": ["M100.0 138.0 L106.0 132.0", "M120.0 130.0 L126.0 124.0", "M140.0 138.0 L146.0 132.0"]}]},
+{"id": "melancia", "nome": "Melancia", "emoji": "🍉", "cat": "Comida", "steps": [{"t": "A fatia.", "p": ["M44 128 L196 128 A76 76 0 0 1 44 128 Z"]}, {"t": "A casca branca.", "p": ["M58 128 A62 62 0 0 1 182 128"]}, {"t": "A parte vermelha.", "p": ["M70 128 A50 50 0 0 1 170 128"]}, {"t": "As sementinhas.", "p": ["M95.0 160.0 a5.0 8.0 0 1 0 10.0 0 a5.0 8.0 0 1 0 -10.0 0", "M135.0 160.0 a5.0 8.0 0 1 0 10.0 0 a5.0 8.0 0 1 0 -10.0 0", "M115.0 185.0 a5.0 8.0 0 1 0 10.0 0 a5.0 8.0 0 1 0 -10.0 0"]}, {"t": "Mais sementes.", "p": ["M75.0 140.0 a5.0 8.0 0 1 0 10.0 0 a5.0 8.0 0 1 0 -10.0 0", "M155.0 140.0 a5.0 8.0 0 1 0 10.0 0 a5.0 8.0 0 1 0 -10.0 0"]}]},
+{"id": "pizza", "nome": "Pizza", "emoji": "🍕", "cat": "Comida", "steps": [{"t": "Uma fatia.", "p": ["M120 56 L54 232 L186 232 Z"]}, {"t": "A borda da massa.", "p": ["M54 232 Q120 254 186 232"]}, {"t": "Calabresa.", "p": ["M94.0 150.0 a14.0 14.0 0 1 0 28.0 0 a14.0 14.0 0 1 0 -28.0 0", "M129.0 188.0 a13.0 13.0 0 1 0 26.0 0 a13.0 13.0 0 1 0 -26.0 0", "M78.0 198.0 a12.0 12.0 0 1 0 24.0 0 a12.0 12.0 0 1 0 -24.0 0"]}, {"t": "Mais calabresa.", "p": ["M130.0 210.0 a10.0 10.0 0 1 0 20.0 0 a10.0 10.0 0 1 0 -20.0 0", "M100.0 212.0 a10.0 10.0 0 1 0 20.0 0 a10.0 10.0 0 1 0 -20.0 0"]}, {"t": "Orégano.", "p": [{"d": "M122.0 170.0 a2.0 2.0 0 1 0 4.0 0 a2.0 2.0 0 1 0 -4.0 0", "f": 1}, {"d": "M94.0 180.0 a2.0 2.0 0 1 0 4.0 0 a2.0 2.0 0 1 0 -4.0 0", "f": 1}, {"d": "M148.0 165.0 a2.0 2.0 0 1 0 4.0 0 a2.0 2.0 0 1 0 -4.0 0", "f": 1}, {"d": "M118.0 205.0 a2.0 2.0 0 1 0 4.0 0 a2.0 2.0 0 1 0 -4.0 0", "f": 1}]}]},
+{"id": "hamburguer", "nome": "Hambúrguer", "emoji": "🍔", "cat": "Comida", "steps": [{"t": "O pão de cima.", "p": ["M44 134 A80 54 0 0 1 196 134 Z"]}, {"t": "A carne.", "p": ["M54.0 136.0 h132.0 a8.0 8.0 0 0 1 8.0 8.0 v6.0 a8.0 8.0 0 0 1 -8.0 8.0 h-132.0 a8.0 8.0 0 0 1 -8.0 -8.0 v-6.0 a8.0 8.0 0 0 1 8.0 -8.0 Z"]}, {"t": "A alface.", "p": ["M46.0 160.0 Q56.6 170.0 67.1 160.0 Q77.7 170.0 88.3 160.0 Q98.9 170.0 109.4 160.0 Q120.0 170.0 130.6 160.0 Q141.1 170.0 151.7 160.0 Q162.3 170.0 172.9 160.0 Q183.4 170.0 194.0 160.0"]}, {"t": "O pão de baixo.", "p": ["M48 178 Q120 202 192 178 L192 170 L48 170 Z"]}, {"t": "Gergelim no pão.", "p": ["M94.0 110.0 L100.0 106.0", "M120.0 100.0 L126.0 96.0", "M146.0 110.0 L152.0 106.0"]}]},
+{"id": "donut", "nome": "Rosquinha", "emoji": "🍩", "cat": "Comida", "steps": [{"t": "Um círculo grande.", "p": ["M34.0 140.0 a86.0 86.0 0 1 0 172.0 0 a86.0 86.0 0 1 0 -172.0 0"]}, {"t": "O buraco no meio.", "p": ["M88.0 140.0 a32.0 32.0 0 1 0 64.0 0 a32.0 32.0 0 1 0 -64.0 0"]}, {"t": "A cobertura.", "p": ["M120.0 78.0 Q133.5 72.3 143.7 82.7 Q158.3 82.6 163.8 96.2 Q177.4 101.7 177.3 116.3 Q187.7 126.5 182.0 140.0 Q187.7 153.5 177.3 163.7 Q177.4 178.3 163.8 183.8 Q158.3 197.4 143.7 197.3 Q133.5 207.7 120.0 202.0 Q106.5 207.7 96.3 197.3 Q81.7 197.4 76.2 183.8 Q62.6 178.3 62.7 163.7 Q52.3 153.5 58.0 140.0 Q52.3 126.5 62.7 116.3 Q62.6 101.7 76.2 96.2 Q81.7 82.6 96.3 82.7 Q106.5 72.3 120.0 78.0 Z"]}, {"t": "Granulado.", "p": ["M96.0 108.0 L102.0 114.0", "M140.0 106.0 L134.0 112.0", "M160.0 140.0 L152.0 142.0"]}, {"t": "Mais granulado.", "p": ["M98.0 168.0 L105.0 172.0", "M140.0 176.0 L134.0 170.0", "M78.0 140.0 L86.0 142.0"]}]},
+{"id": "maca", "nome": "Maçã", "emoji": "🍎", "cat": "Comida", "steps": [{"t": "O corpo.", "p": ["M120 102 C 150 78 196 94 196 140 C 196 184 160 212 120 212 C 80 212 44 184 44 140 C 44 94 90 78 120 102 Z"]}, {"t": "A covinha de cima.", "p": ["M106 100 C 112 112 128 112 134 100"]}, {"t": "O cabinho.", "p": ["M120.0 96.0 L126.0 64.0"]}, {"t": "Uma folha.", "p": ["M128 76 C 150 60 176 72 160 92 C 144 100 130 92 128 76 Z"]}, {"t": "Um brilho.", "p": ["M86 130 C 80 142 80 156 88 168"]}]},
+{"id": "banana", "nome": "Banana", "emoji": "🍌", "cat": "Comida", "steps": [{"t": "A curva de cima.", "p": ["M50 120 Q120 56 196 128"]}, {"t": "A curva de baixo.", "p": ["M62 148 Q130 110 190 142"]}, {"t": "As pontas.", "p": ["M50.0 120.0 L62.0 148.0", "M196.0 128.0 L190.0 142.0"]}, {"t": "O cabinho.", "p": ["M50.0 120.0 L42.0 100.0", "M62.0 148.0 L54.0 130.0"]}, {"t": "Listras na casca.", "p": ["M74 128 Q130 96 182 132"]}]},
+{"id": "bolo", "nome": "Bolo", "emoji": "🎂", "cat": "Comida", "steps": [{"t": "A base.", "p": ["M68.0 150.0 h104.0 a8.0 8.0 0 0 1 8.0 8.0 v64.0 a8.0 8.0 0 0 1 -8.0 8.0 h-104.0 a8.0 8.0 0 0 1 -8.0 -8.0 v-64.0 a8.0 8.0 0 0 1 8.0 -8.0 Z"]}, {"t": "A cobertura.", "p": ["M60.0 150.0 Q70.0 164.0 80.0 150.0 Q90.0 164.0 100.0 150.0 Q110.0 164.0 120.0 150.0 Q130.0 164.0 140.0 150.0 Q150.0 164.0 160.0 150.0 Q170.0 164.0 180.0 150.0"]}, {"t": "Três velinhas.", "p": ["M90.0 116.0 L90.0 150.0", "M120.0 110.0 L120.0 150.0", "M150.0 116.0 L150.0 150.0"]}, {"t": "As chaminhas.", "p": ["M85.0 108.0 a5.0 9.0 0 1 0 10.0 0 a5.0 9.0 0 1 0 -10.0 0", "M115.0 102.0 a5.0 9.0 0 1 0 10.0 0 a5.0 9.0 0 1 0 -10.0 0", "M145.0 108.0 a5.0 9.0 0 1 0 10.0 0 a5.0 9.0 0 1 0 -10.0 0"]}, {"t": "Enfeites no bolo.", "p": [{"d": "M79.0 190.0 a5.0 5.0 0 1 0 10.0 0 a5.0 5.0 0 1 0 -10.0 0", "f": 1}, {"d": "M115.0 190.0 a5.0 5.0 0 1 0 10.0 0 a5.0 5.0 0 1 0 -10.0 0", "f": 1}, {"d": "M151.0 190.0 a5.0 5.0 0 1 0 10.0 0 a5.0 5.0 0 1 0 -10.0 0", "f": 1}]}]},
+{"id": "flor", "nome": "Flor", "emoji": "🌸", "cat": "Natureza", "steps": [{"t": "O miolo.", "p": ["M90.0 100.0 a30.0 30.0 0 1 0 60.0 0 a30.0 30.0 0 1 0 -60.0 0"]}, {"t": "As pétalas.", "p": ["M92.0 42.0 a28.0 28.0 0 1 0 56.0 0 a28.0 28.0 0 1 0 -56.0 0", "M147.2 82.1 a28.0 28.0 0 1 0 56.0 0 a28.0 28.0 0 1 0 -56.0 0", "M126.1 146.9 a28.0 28.0 0 1 0 56.0 0 a28.0 28.0 0 1 0 -56.0 0", "M57.9 146.9 a28.0 28.0 0 1 0 56.0 0 a28.0 28.0 0 1 0 -56.0 0", "M36.8 82.1 a28.0 28.0 0 1 0 56.0 0 a28.0 28.0 0 1 0 -56.0 0"]}, {"t": "O caule.", "p": ["M120.0 128.0 L120.0 232.0"]}, {"t": "As folhas.", "p": ["M120 180 C 90 166 78 180 96 196 C 110 200 120 192 120 180 Z", "M120 200 C 150 186 162 200 144 216 C 130 220 120 212 120 200 Z"]}, {"t": "Um rostinho.", "p": [{"d": "M106.0 98.0 a4.0 4.0 0 1 0 8.0 0 a4.0 4.0 0 1 0 -8.0 0", "f": 1}, {"d": "M126.0 98.0 a4.0 4.0 0 1 0 8.0 0 a4.0 4.0 0 1 0 -8.0 0", "f": 1}, "M108 110 C 114 118 126 118 132 110"]}]},
+{"id": "sol", "nome": "Sol", "emoji": "☀️", "cat": "Natureza", "steps": [{"t": "Um círculo.", "p": ["M54.0 120.0 a66.0 66.0 0 1 0 132.0 0 a66.0 66.0 0 1 0 -132.0 0"]}, {"t": "Raios (cima, baixo, lados).", "p": ["M120.0 54.0 L120.0 30.0", "M120.0 186.0 L120.0 210.0", "M54.0 120.0 L30.0 120.0", "M186.0 120.0 L210.0 120.0"]}, {"t": "Raios nos cantos.", "p": ["M167.0 73.0 L184.0 56.0", "M167.0 167.0 L184.0 184.0", "M73.0 73.0 L56.0 56.0", "M73.0 167.0 L56.0 184.0"]}, {"t": "Dois olhos.", "p": [{"d": "M98.0 110.0 a6.0 6.0 0 1 0 12.0 0 a6.0 6.0 0 1 0 -12.0 0", "f": 1}, {"d": "M130.0 110.0 a6.0 6.0 0 1 0 12.0 0 a6.0 6.0 0 1 0 -12.0 0", "f": 1}]}, {"t": "Um sorriso.", "p": ["M100 134 C 112 152 128 152 140 134"]}]},
+{"id": "arvore", "nome": "Árvore", "emoji": "🌳", "cat": "Natureza", "steps": [{"t": "O tronco.", "p": ["M110.0 150.0 h20.0 a6.0 6.0 0 0 1 6.0 6.0 v84.0 a6.0 6.0 0 0 1 -6.0 6.0 h-20.0 a6.0 6.0 0 0 1 -6.0 -6.0 v-84.0 a6.0 6.0 0 0 1 6.0 -6.0 Z"]}, {"t": "A copa grande.", "p": ["M46.0 108.0 a74.0 74.0 0 1 0 148.0 0 a74.0 74.0 0 1 0 -148.0 0"]}, {"t": "Mais folhas nas laterais.", "p": ["M34.0 140.0 a40.0 40.0 0 1 0 80.0 0 a40.0 40.0 0 1 0 -80.0 0", "M126.0 140.0 a40.0 40.0 0 1 0 80.0 0 a40.0 40.0 0 1 0 -80.0 0"]}, {"t": "As frutinhas.", "p": ["M85.0 122.0 a7.0 7.0 0 1 0 14.0 0 a7.0 7.0 0 1 0 -14.0 0", "M143.0 94.0 a7.0 7.0 0 1 0 14.0 0 a7.0 7.0 0 1 0 -14.0 0", "M125.0 152.0 a7.0 7.0 0 1 0 14.0 0 a7.0 7.0 0 1 0 -14.0 0"]}, {"t": "O capim.", "p": ["M70.0 250.0 L70.0 236.0", "M100.0 250.0 L100.0 234.0", "M140.0 250.0 L140.0 234.0", "M170.0 250.0 L170.0 236.0"]}]},
+{"id": "cacto", "nome": "Cacto", "emoji": "🌵", "cat": "Natureza", "steps": [{"t": "O corpo.", "p": ["M98 252 L98 134 A22 22 0 0 1 142 134 L142 252 Z"]}, {"t": "Os braços.", "p": ["M98 172 L76 172 A14 14 0 0 1 62 158 L62 126", "M142 190 L164 190 A14 14 0 0 1 178 176 L178 144"]}, {"t": "O vasinho.", "p": ["M86 252 L94 300 L146 300 L154 252 Z"]}, {"t": "Os espinhos.", "p": ["M112.0 150.0 L104.0 146.0", "M128.0 150.0 L136.0 146.0", "M112.0 185.0 L104.0 181.0", "M128.0 185.0 L136.0 181.0", "M112.0 220.0 L104.0 216.0", "M128.0 220.0 L136.0 216.0"]}, {"t": "Uma flor e rostinho.", "p": ["M108.0 100.0 a12.0 12.0 0 1 0 24.0 0 a12.0 12.0 0 1 0 -24.0 0", {"d": "M107.0 160.0 a3.0 3.0 0 1 0 6.0 0 a3.0 3.0 0 1 0 -6.0 0", "f": 1}, {"d": "M127.0 160.0 a3.0 3.0 0 1 0 6.0 0 a3.0 3.0 0 1 0 -6.0 0", "f": 1}, "M110 172 C 116 180 124 180 130 172"]}]},
+{"id": "nuvem", "nome": "Nuvem", "emoji": "☁️", "cat": "Natureza", "steps": [{"t": "O contorno da nuvem.", "p": ["M70 190 A40 40 0 0 1 90 116 A50 50 0 0 1 172 120 A38 38 0 0 1 184 190 Z"]}, {"t": "Os olhos.", "p": [{"d": "M99.0 150.0 a7.0 7.0 0 1 0 14.0 0 a7.0 7.0 0 1 0 -14.0 0", "f": 1}, {"d": "M135.0 150.0 a7.0 7.0 0 1 0 14.0 0 a7.0 7.0 0 1 0 -14.0 0", "f": 1}]}, {"t": "O sorriso.", "p": ["M106 166 C 116 178 132 178 142 166"]}, {"t": "As bochechas.", "p": ["M86.0 164.0 a6.0 6.0 0 1 0 12.0 0 a6.0 6.0 0 1 0 -12.0 0", "M150.0 164.0 a6.0 6.0 0 1 0 12.0 0 a6.0 6.0 0 1 0 -12.0 0"]}, {"t": "A chuva.", "p": ["M96.0 198.0 L90.0 222.0", "M124.0 200.0 L118.0 224.0", "M152.0 198.0 L146.0 222.0"]}]},
+{"id": "lua", "nome": "Lua", "emoji": "🌙", "cat": "Natureza", "steps": [{"t": "A lua crescente.", "p": ["M150 36 A82 82 0 1 0 150 200 A64 64 0 1 1 150 36 Z"]}, {"t": "O olho fechado.", "p": ["M96 108 C 104 116 114 116 122 108"]}, {"t": "O sorriso.", "p": ["M92 138 C 104 156 124 156 140 140"]}, {"t": "Uma bochecha.", "p": ["M83.0 130.0 a7.0 7.0 0 1 0 14.0 0 a7.0 7.0 0 1 0 -14.0 0"]}, {"t": "Estrelinhas.", "p": ["M187.0 70.0 L205.0 70.0", "M196.0 61.0 L196.0 79.0", "M198.0 150.0 L214.0 150.0", "M206.0 142.0 L206.0 158.0", "M181.0 210.0 L195.0 210.0", "M188.0 203.0 L188.0 217.0"]}]},
+{"id": "cogumelo", "nome": "Cogumelo", "emoji": "🍄", "cat": "Natureza", "steps": [{"t": "O chapéu.", "p": ["M40 150 A80 60 0 0 1 200 150 Z"]}, {"t": "O caule.", "p": ["M96 150 L96 240 Q120 252 144 240 L144 150 Z"]}, {"t": "As bolinhas.", "p": ["M66.0 122.0 a14.0 14.0 0 1 0 28.0 0 a14.0 14.0 0 1 0 -28.0 0", "M138.0 128.0 a14.0 14.0 0 1 0 28.0 0 a14.0 14.0 0 1 0 -28.0 0", "M108.0 98.0 a12.0 12.0 0 1 0 24.0 0 a12.0 12.0 0 1 0 -24.0 0"]}, {"t": "O rostinho.", "p": [{"d": "M104.0 185.0 a4.0 4.0 0 1 0 8.0 0 a4.0 4.0 0 1 0 -8.0 0", "f": 1}, {"d": "M128.0 185.0 a4.0 4.0 0 1 0 8.0 0 a4.0 4.0 0 1 0 -8.0 0", "f": 1}, "M108 200 C 114 208 126 208 132 200"]}, {"t": "A grama.", "p": ["M66.0 242.0 L66.0 230.0", "M120.0 250.0 L120.0 238.0", "M176.0 242.0 L176.0 230.0"]}]},
+{"id": "folha", "nome": "Folha", "emoji": "🍃", "cat": "Natureza", "steps": [{"t": "O contorno da folha.", "p": ["M120 58 C 182 100 182 220 120 300 C 58 220 58 100 120 58 Z"]}, {"t": "A nervura central.", "p": ["M120.0 72.0 L120.0 290.0"]}, {"t": "As nervuras laterais.", "p": ["M120.0 130.0 L86.0 118.0", "M120.0 130.0 L154.0 118.0", "M120.0 180.0 L80.0 168.0", "M120.0 180.0 L160.0 168.0", "M120.0 230.0 L92.0 222.0", "M120.0 230.0 L148.0 222.0"]}, {"t": "O cabinho.", "p": ["M120.0 300.0 L120.0 336.0"]}, {"t": "Pronto!", "p": []}]},
+{"id": "casa", "nome": "Casa", "emoji": "🏠", "cat": "Diversão", "steps": [{"t": "As paredes.", "p": ["M72.0 130.0 h136.0 a6.0 6.0 0 0 1 6.0 6.0 v108.0 a6.0 6.0 0 0 1 -6.0 6.0 h-136.0 a6.0 6.0 0 0 1 -6.0 -6.0 v-108.0 a6.0 6.0 0 0 1 6.0 -6.0 Z"]}, {"t": "O telhado.", "p": ["M52 130 L140 56 L228 130 Z"]}, {"t": "A porta.", "p": ["M122.0 182.0 h36.0 a4.0 4.0 0 0 1 4.0 4.0 v60.0 a4.0 4.0 0 0 1 -4.0 4.0 h-36.0 a4.0 4.0 0 0 1 -4.0 -4.0 v-60.0 a4.0 4.0 0 0 1 4.0 -4.0 Z", {"d": "M151.0 218.0 a3.0 3.0 0 1 0 6.0 0 a3.0 3.0 0 1 0 -6.0 0", "f": 1}]}, {"t": "As janelas.", "p": ["M87.0 160.0 h28.0 a3.0 3.0 0 0 1 3.0 3.0 v28.0 a3.0 3.0 0 0 1 -3.0 3.0 h-28.0 a3.0 3.0 0 0 1 -3.0 -3.0 v-28.0 a3.0 3.0 0 0 1 3.0 -3.0 Z", "M165.0 160.0 h28.0 a3.0 3.0 0 0 1 3.0 3.0 v28.0 a3.0 3.0 0 0 1 -3.0 3.0 h-28.0 a3.0 3.0 0 0 1 -3.0 -3.0 v-28.0 a3.0 3.0 0 0 1 3.0 -3.0 Z"]}, {"t": "Chaminé e sol.", "p": ["M181.0 78.0 h16.0 a3.0 3.0 0 0 1 3.0 3.0 v42.0 a3.0 3.0 0 0 1 -3.0 3.0 h-16.0 a3.0 3.0 0 0 1 -3.0 -3.0 v-42.0 a3.0 3.0 0 0 1 3.0 -3.0 Z", "M22.0 60.0 a18.0 18.0 0 1 0 36.0 0 a18.0 18.0 0 1 0 -36.0 0"]}]},
+{"id": "robo", "nome": "Robô", "emoji": "🤖", "cat": "Diversão", "steps": [{"t": "A cabeça.", "p": ["M100.0 56.0 h80.0 a14.0 14.0 0 0 1 14.0 14.0 v68.0 a14.0 14.0 0 0 1 -14.0 14.0 h-80.0 a14.0 14.0 0 0 1 -14.0 -14.0 v-68.0 a14.0 14.0 0 0 1 14.0 -14.0 Z"]}, {"t": "A antena.", "p": ["M140.0 56.0 L140.0 30.0", "M132.0 24.0 a8.0 8.0 0 1 0 16.0 0 a8.0 8.0 0 1 0 -16.0 0"]}, {"t": "Olhos e boca.", "p": ["M105.0 100.0 a11.0 11.0 0 1 0 22.0 0 a11.0 11.0 0 1 0 -22.0 0", "M153.0 100.0 a11.0 11.0 0 1 0 22.0 0 a11.0 11.0 0 1 0 -22.0 0", "M116.0 128.0 L164.0 128.0"]}, {"t": "O corpo.", "p": ["M86.0 162.0 h108.0 a10.0 10.0 0 0 1 10.0 10.0 v86.0 a10.0 10.0 0 0 1 -10.0 10.0 h-108.0 a10.0 10.0 0 0 1 -10.0 -10.0 v-86.0 a10.0 10.0 0 0 1 10.0 -10.0 Z"]}, {"t": "Braços e pernas.", "p": ["M76 182 L46 182 L46 236", "M204 182 L234 182 L234 236", "M112.0 268.0 L112.0 300.0", "M168.0 268.0 L168.0 300.0"]}]},
+{"id": "boneco", "nome": "Boneco de neve", "emoji": "⛄", "cat": "Diversão", "steps": [{"t": "Uma bola grande.", "p": ["M62.0 248.0 a58.0 58.0 0 1 0 116.0 0 a58.0 58.0 0 1 0 -116.0 0"]}, {"t": "Uma bola média.", "p": ["M74.0 168.0 a46.0 46.0 0 1 0 92.0 0 a46.0 46.0 0 1 0 -92.0 0"]}, {"t": "A cabeça.", "p": ["M86.0 104.0 a34.0 34.0 0 1 0 68.0 0 a34.0 34.0 0 1 0 -68.0 0"]}, {"t": "Rosto e botões.", "p": [{"d": "M106.0 98.0 a4.0 4.0 0 1 0 8.0 0 a4.0 4.0 0 1 0 -8.0 0", "f": 1}, {"d": "M126.0 98.0 a4.0 4.0 0 1 0 8.0 0 a4.0 4.0 0 1 0 -8.0 0", "f": 1}, {"d": "M120.0 108.0 L146.0 116.0 L120.0 122.0 Z", "f": 1}, {"d": "M116.0 160.0 a4.0 4.0 0 1 0 8.0 0 a4.0 4.0 0 1 0 -8.0 0", "f": 1}, {"d": "M116.0 180.0 a4.0 4.0 0 1 0 8.0 0 a4.0 4.0 0 1 0 -8.0 0", "f": 1}]}, {"t": "Braços e chapéu.", "p": ["M80.0 164.0 L44.0 146.0", "M160.0 164.0 L196.0 146.0", "M96 78 L96 58 L144 58 L144 78 Z", "M86.0 78.0 L154.0 78.0"]}]},
+{"id": "balao", "nome": "Balão", "emoji": "🎈", "cat": "Diversão", "steps": [{"t": "O balão.", "p": ["M52.0 118.0 a68.0 82.0 0 1 0 136.0 0 a68.0 82.0 0 1 0 -136.0 0"]}, {"t": "O biquinho.", "p": ["M110.0 198.0 L120.0 212.0 L130.0 198.0 Z"]}, {"t": "O barbante.", "p": ["M120 212 Q144 258 116 298"]}, {"t": "Um brilho.", "p": ["M90 90 A20 20 0 0 1 106 72"]}, {"t": "Dois amigos.", "p": ["M164.0 160.0 a32.0 40.0 0 1 0 64.0 0 a32.0 40.0 0 1 0 -64.0 0", "M12.0 160.0 a32.0 40.0 0 1 0 64.0 0 a32.0 40.0 0 1 0 -64.0 0"]}]},
+{"id": "pipa", "nome": "Pipa", "emoji": "🪁", "cat": "Diversão", "steps": [{"t": "O losango.", "p": ["M120.0 46.0 L196.0 148.0 L120.0 250.0 L44.0 148.0 Z"]}, {"t": "A cruz no meio.", "p": ["M120.0 46.0 L120.0 250.0", "M44.0 148.0 L196.0 148.0"]}, {"t": "A rabiola.", "p": ["M120 250 Q152 298 120 338"]}, {"t": "Os laços.", "p": ["M126.0 268.0 L142.0 260.0", "M126.0 268.0 L142.0 276.0", "M114.0 300.0 L98.0 292.0", "M114.0 300.0 L98.0 308.0"]}, {"t": "A linha da pipa.", "p": ["M120.0 148.0 L44.0 268.0"]}]},
+{"id": "presente", "nome": "Presente", "emoji": "🎁", "cat": "Diversão", "steps": [{"t": "A caixa.", "p": ["M76.0 150.0 h128.0 a6.0 6.0 0 0 1 6.0 6.0 v96.0 a6.0 6.0 0 0 1 -6.0 6.0 h-128.0 a6.0 6.0 0 0 1 -6.0 -6.0 v-96.0 a6.0 6.0 0 0 1 6.0 -6.0 Z"]}, {"t": "A tampa.", "p": ["M66.0 120.0 h148.0 a6.0 6.0 0 0 1 6.0 6.0 v22.0 a6.0 6.0 0 0 1 -6.0 6.0 h-148.0 a6.0 6.0 0 0 1 -6.0 -6.0 v-22.0 a6.0 6.0 0 0 1 6.0 -6.0 Z"]}, {"t": "A fita.", "p": ["M140.0 120.0 L140.0 258.0"]}, {"t": "O laço.", "p": ["M140 120 C 110 100 104 136 140 120", "M140 120 C 170 100 176 136 140 120"]}, {"t": "Enfeites.", "p": [{"d": "M96.0 185.0 a4.0 4.0 0 1 0 8.0 0 a4.0 4.0 0 1 0 -8.0 0", "f": 1}, {"d": "M176.0 185.0 a4.0 4.0 0 1 0 8.0 0 a4.0 4.0 0 1 0 -8.0 0", "f": 1}, {"d": "M96.0 225.0 a4.0 4.0 0 1 0 8.0 0 a4.0 4.0 0 1 0 -8.0 0", "f": 1}, {"d": "M176.0 225.0 a4.0 4.0 0 1 0 8.0 0 a4.0 4.0 0 1 0 -8.0 0", "f": 1}]}]},
+{"id": "bola", "nome": "Bola", "emoji": "⚽", "cat": "Diversão", "steps": [{"t": "Um círculo.", "p": ["M34.0 140.0 a86.0 86.0 0 1 0 172.0 0 a86.0 86.0 0 1 0 -172.0 0"]}, {"t": "Um pentágono no meio.", "p": ["M120.0 110.0 L148.5 130.7 L137.6 164.3 L102.4 164.3 L91.5 130.7 Z"]}, {"t": "Linhas saindo dele.", "p": ["M120.0 110.0 L120.0 54.0", "M148.5 130.7 L201.8 113.4", "M137.6 164.3 L170.5 209.6", "M102.4 164.3 L69.5 209.6", "M91.5 130.7 L38.2 113.4"]}, {"t": "Pedaços nas bordas.", "p": ["M133.0 66.0 L124.0 78.4 L109.5 73.6 L109.5 58.4 L124.0 53.6 Z", "M199.0 150.0 L190.0 162.4 L175.5 157.6 L175.5 142.4 L190.0 137.6 Z", "M163.0 206.0 L154.0 218.4 L139.5 213.6 L139.5 198.4 L154.0 193.6 Z", "M79.0 180.0 L70.0 192.4 L55.5 187.6 L55.5 172.4 L70.0 167.6 Z"]}, {"t": "Pronto!", "p": []}]},
+{"id": "guardachuva", "nome": "Guarda-chuva", "emoji": "☂️", "cat": "Diversão", "steps": [{"t": "A cúpula.", "p": ["M30 150 A90 90 0 0 1 210 150 Z"]}, {"t": "A base com gomos.", "p": ["M30.0 150.0 Q48.0 166.0 66.0 150.0 Q84.0 166.0 102.0 150.0 Q120.0 166.0 138.0 150.0 Q156.0 166.0 174.0 150.0 Q192.0 166.0 210.0 150.0"]}, {"t": "As divisões.", "p": ["M120.0 62.0 L66.0 150.0", "M120.0 62.0 L120.0 150.0", "M120.0 62.0 L174.0 150.0"]}, {"t": "O cabo.", "p": ["M120 150 L120 262 Q120 284 96 284"]}, {"t": "Gotas de chuva.", "p": ["M60.0 180.0 L54.0 202.0", "M120.0 210.0 L114.0 232.0", "M180.0 180.0 L186.0 202.0"]}]},
+];
+
+const CATS=["Animais","Fantasia","Veículos","Comida","Natureza","Diversão"];
+const CATCOLOR={Animais:"#ff6b6b",Fantasia:"#9b7bff","Veículos":"#4aa7ff",Comida:"#ff9f1c","Natureza":"#43c98a","Diversão":"#ff7fc4"};
+const PALETTE=[
+ "#2b2b2b","#9a9a9a","#ffffff",
+ "#8b5a2b","#c8863c","#ffd9b3","#f1c27d",
+ "#ff3b3b","#e01e5a","#ff5aa5","#ff8fc7",
+ "#ff7a1a","#ff9f1c","#ffd23f","#fff07a",
+ "#8bd44f","#49d19b","#1a9e6a",
+ "#36c5f0","#2b6fff","#5a6bff","#9b7bff","#6a2fb0","#5b3a1a"
+];
+
+// -------- estado --------
+let currentSubject=null,currentStep=0,showGuide=true,mode="lesson",gridOn=false,playing=false;
+let brushColor="#2b2b2b",brushSize=8,erasing=false;
+let drawing=false,lastX=0,lastY=0;
+let traceImg=null,traceOpacity=.45;
+const undoStack=[];
+
+// -------- navegação --------
+function go(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===id));
+  if(id==="learn")buildPicker();
+  if(id==="gallery")renderGallery();
+}
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+document.getElementById("btnFree").addEventListener("click",openFree);
+document.getElementById("btnTrace").addEventListener("click",openTrace);
+
+// -------- picker (miniaturas) --------
+let activeCat=CATS[0];
+function drawPaths(ctx,paths){
+  for(const p of paths){
+    if(typeof p==="string"){ctx.stroke(new Path2D(p));}
+    else{ctx.save();ctx.fillStyle=ctx.strokeStyle;ctx.fill(new Path2D(p.d));ctx.restore();}
+  }
+}
+function drawThumb(cv,subj){
+  const ctx=cv.getContext("2d");cv.width=200;cv.height=200;
+  ctx.clearRect(0,0,200,200);ctx.save();ctx.setTransform(200/240,0,0,200/240,0,0);
+  ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#6a5a85";ctx.lineWidth=3.4;
+  subj.steps.forEach(s=>drawPaths(ctx,s.p));ctx.restore();
+}
+function buildPicker(){
+  const cr=document.getElementById("catrow");cr.innerHTML="";
+  CATS.forEach(cat=>{
+    const b=document.createElement("button");
+    b.className="cattab"+(cat===activeCat?" on":"");
+    b.textContent=cat;b.onclick=()=>{activeCat=cat;buildPicker();};
+    if(cat===activeCat){b.style.background=CATCOLOR[cat];b.style.color="#fff";}
+    cr.appendChild(b);
+  });
+  const g=document.getElementById("grid");g.innerHTML="";
+  SUBJECTS.filter(s=>s.cat===activeCat).forEach(s=>{
+    const t=document.createElement("button");t.className="tile";
+    t.style.setProperty("--a",CATCOLOR[s.cat]);
+    const cv=document.createElement("canvas");
+    const nm=document.createElement("div");nm.className="nm";nm.textContent=s.nome;
+    const em=document.createElement("div");em.className="emo";em.textContent=s.emoji;
+    t.appendChild(cv);t.appendChild(em);t.appendChild(nm);
+    t.onclick=()=>openLesson(s);
+    g.appendChild(t);drawThumb(cv,s);
+  });
+}
+
+// -------- canvas --------
+const guideCanvas=document.getElementById("guideCanvas");
+const drawCanvas=document.getElementById("drawCanvas");
+const gctx=guideCanvas.getContext("2d");
+const dctx=drawCanvas.getContext("2d");
+
+function fitCanvas(){
+  const r=drawCanvas.parentElement.getBoundingClientRect();
+  const dpr=Math.min(window.devicePixelRatio||1,2.5);
+  const nw=Math.max(10,Math.round(r.width*dpr)),nh=Math.max(10,Math.round(r.height*dpr));
+  let snap=null,ow=drawCanvas.width,oh=drawCanvas.height;
+  if(ow>1){try{snap=document.createElement("canvas");snap.width=ow;snap.height=oh;snap.getContext("2d").drawImage(drawCanvas,0,0);}catch(e){snap=null;}}
+  guideCanvas.width=nw;guideCanvas.height=nh;drawCanvas.width=nw;drawCanvas.height=nh;
+  dctx.lineCap="round";dctx.lineJoin="round";
+  if(snap)dctx.drawImage(snap,0,0,ow,oh,0,0,nw,nh);
+  renderGuide();
+}
+window.addEventListener("resize",()=>{if(document.getElementById("draw").classList.contains("active"))fitCanvas();});
+
+function guideScale(){
+  const w=guideCanvas.width,h=guideCanvas.height,s=Math.min(w,h)/240;
+  return{s,ox:(w-240*s)/2,oy:(h-240*s)/2};
+}
+function containRect(iw,ih){
+  const w=guideCanvas.width,h=guideCanvas.height,sc=Math.min(w/iw,h/ih);
+  const dw=iw*sc,dh=ih*sc;return{x:(w-dw)/2,y:(h-dh)/2,w:dw,h:dh};
+}
+function drawGrid(){
+  const w=guideCanvas.width,h=guideCanvas.height,cell=Math.min(w,h)/6;
+  gctx.save();gctx.strokeStyle="rgba(130,120,170,.22)";gctx.lineWidth=1;
+  gctx.fillStyle="rgba(130,120,170,.55)";gctx.font=Math.round(cell*0.2)+"px sans-serif";
+  const letters="ABCDEFGHIJ";
+  for(let x=0,i=0;x<=w+1;x+=cell,i++){gctx.beginPath();gctx.moveTo(x,0);gctx.lineTo(x,h);gctx.stroke();if(letters[i]&&x<w-4)gctx.fillText(letters[i],x+4,cell*0.22+2);}
+  for(let y=0,i=0;y<=h+1;y+=cell,i++){gctx.beginPath();gctx.moveTo(0,y);gctx.lineTo(w,y);gctx.stroke();if(y<h-4)gctx.fillText(String(i+1),4,y+cell*0.24+2);}
+  gctx.restore();
+}
+function renderGuide(noGrid){
+  gctx.clearRect(0,0,guideCanvas.width,guideCanvas.height);
+  if(gridOn&&!noGrid)drawGrid();
+  if(!showGuide)return;
+  if(mode==="trace"&&traceImg){
+    gctx.save();gctx.globalAlpha=traceOpacity;
+    const r=containRect(traceImg.width,traceImg.height);
+    gctx.drawImage(traceImg,r.x,r.y,r.w,r.h);gctx.restore();return;
+  }
+  if(mode==="lesson"&&currentSubject){
+    const{s,ox,oy}=guideScale();
+    gctx.save();gctx.setTransform(s,0,0,s,ox,oy);
+    gctx.lineCap="round";gctx.lineJoin="round";
+    for(let i=0;i<=currentStep&&i<currentSubject.steps.length;i++){
+      const at=i===currentStep;
+      gctx.strokeStyle=at?"#ff5aa5":"#c9c3d6";gctx.lineWidth=at?3.4:2.8;
+      drawPaths(gctx,currentSubject.steps[i].p);
+    }
+    gctx.restore();
+  }
+}
+
+// -------- abrir modos --------
+function setModeUI(){
+  document.getElementById("stepbox").classList.toggle("hidden",mode!=="lesson");
+  document.getElementById("tracebar").classList.toggle("hidden",mode!=="trace");
+  document.getElementById("guideToggle").classList.toggle("hidden",mode==="free");
+}
+function openLesson(s){
+  playing=false;mode="lesson";currentSubject=s;currentStep=0;showGuide=true;
+  document.getElementById("drawTitle").textContent=s.emoji+" "+s.nome;
+  setModeUI();
+  const gt=document.getElementById("guideToggle");gt.classList.remove("on");gt.textContent="👁️";
+  document.getElementById("drawBack").dataset.goto="learn";
+  go("draw");requestAnimationFrame(()=>{fitCanvas();clearDrawing();updateStep();});
+}
+function openFree(){
+  playing=false;mode="free";currentSubject=null;showGuide=false;
+  document.getElementById("drawTitle").textContent="🖍️ Desenho livre";
+  setModeUI();
+  document.getElementById("drawBack").dataset.goto="home";
+  go("draw");requestAnimationFrame(()=>{fitCanvas();clearDrawing();});
+}
+function openTrace(){
+  playing=false;mode="trace";currentSubject=null;showGuide=true;traceImg=null;
+  document.getElementById("drawTitle").textContent="📷 Traçar foto";
+  setModeUI();
+  const gt=document.getElementById("guideToggle");gt.classList.remove("on");gt.textContent="👁️";
+  document.getElementById("drawBack").dataset.goto="home";
+  go("draw");requestAnimationFrame(()=>{fitCanvas();clearDrawing();});
+  setTimeout(()=>document.getElementById("photoInput").click(),300);
+}
+document.getElementById("drawBack").addEventListener("click",function(){playing=false;go(this.dataset.goto||"home");});
+
+// -------- passos + assistir --------
+function updateStep(){
+  if(!currentSubject)return;
+  const st=currentSubject.steps[currentStep];
+  document.getElementById("stepn").textContent=(currentStep+1);
+  document.getElementById("steptxt").textContent=st.t;
+  document.getElementById("prevStep").disabled=currentStep===0;
+  document.getElementById("nextStep").disabled=currentStep===currentSubject.steps.length-1;
+  renderGuide();
+}
+document.getElementById("prevStep").onclick=()=>{playing=false;if(currentStep>0){currentStep--;updateStep();}};
+document.getElementById("nextStep").onclick=()=>{playing=false;if(currentSubject&&currentStep<currentSubject.steps.length-1){currentStep++;updateStep();}};
+document.getElementById("playStep").onclick=function(){
+  if(!currentSubject||playing)return;
+  playing=true;showGuide=true;currentStep=0;updateStep();
+  const tick=()=>{
+    if(!playing)return;
+    if(currentStep<currentSubject.steps.length-1){currentStep++;updateStep();setTimeout(tick,950);}
+    else playing=false;
+  };
+  setTimeout(tick,950);
+};
+document.getElementById("guideToggle").onclick=function(){
+  showGuide=!showGuide;this.classList.toggle("on",!showGuide);
+  this.textContent=showGuide?"👁️":"🙈";renderGuide();
+};
+document.getElementById("gridToggle").onclick=function(){
+  gridOn=!gridOn;this.classList.toggle("on",gridOn);renderGuide();
+};
+
+// -------- traçar foto --------
+document.getElementById("pickPhoto").onclick=()=>document.getElementById("photoInput").click();
+document.getElementById("photoInput").addEventListener("change",function(e){
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=ev=>{const img=new Image();img.onload=()=>{traceImg=img;showGuide=true;document.getElementById("guideToggle").classList.remove("on");document.getElementById("guideToggle").textContent="👁️";renderGuide();};img.src=ev.target.result;};
+  rd.readAsDataURL(f);this.value="";
+});
+document.getElementById("traceOpacity").addEventListener("input",function(){traceOpacity=this.value/100;renderGuide();});
+
+// -------- cores e tamanhos --------
+const colorsEl=document.getElementById("colors");
+PALETTE.forEach((col,i)=>{
+  const sw=document.createElement("button");
+  sw.className="sw"+(i===0?" on":"");sw.style.background=col;
+  if(col==="#ffffff")sw.style.borderColor="#ddd";
+  sw.onclick=()=>{brushColor=col;erasing=false;
+    document.querySelectorAll(".sw").forEach(x=>x.classList.remove("on"));sw.classList.add("on");
+    document.getElementById("eraser").classList.remove("on");};
+  colorsEl.appendChild(sw);
+});
+const SIZES=[4,8,16];
+const sizesEl=document.getElementById("sizes");
+SIZES.forEach((sz,i)=>{
+  const b=document.createElement("button");b.className="szb"+(i===1?" on":"");
+  const d=document.createElement("span");d.className="dot";d.style.width=d.style.height=(sz+4)+"px";
+  b.appendChild(d);
+  b.onclick=()=>{brushSize=sz;document.querySelectorAll(".szb").forEach(x=>x.classList.remove("on"));b.classList.add("on");};
+  sizesEl.appendChild(b);
+});
+document.getElementById("eraser").onclick=function(){erasing=!erasing;this.classList.toggle("on",erasing);};
+
+// -------- desenhar --------
+function pos(e){
+  const r=drawCanvas.getBoundingClientRect(),dpr=drawCanvas.width/r.width;
+  const t=e.touches?e.touches[0]:e;
+  return{x:(t.clientX-r.left)*dpr,y:(t.clientY-r.top)*dpr};
+}
+function dprf(){return drawCanvas.width/drawCanvas.getBoundingClientRect().width;}
+function pushUndo(){try{undoStack.push(dctx.getImageData(0,0,drawCanvas.width,drawCanvas.height));if(undoStack.length>12)undoStack.shift();}catch(e){}}
+function startDraw(e){e.preventDefault();pushUndo();drawing=true;const p=pos(e);lastX=p.x;lastY=p.y;drawDot(p.x,p.y);}
+function moveDraw(e){
+  if(!drawing)return;e.preventDefault();const p=pos(e);
+  dctx.globalCompositeOperation=erasing?"destination-out":"source-over";
+  dctx.strokeStyle=brushColor;dctx.lineWidth=brushSize*dprf()*(erasing?2.2:1);
+  dctx.beginPath();dctx.moveTo(lastX,lastY);dctx.lineTo(p.x,p.y);dctx.stroke();lastX=p.x;lastY=p.y;
+}
+function drawDot(x,y){
+  dctx.globalCompositeOperation=erasing?"destination-out":"source-over";
+  dctx.fillStyle=brushColor;const r=brushSize*dprf()/2*(erasing?2.2:1);
+  dctx.beginPath();dctx.arc(x,y,r,0,7);dctx.fill();
+}
+function endDraw(){drawing=false;}
+drawCanvas.addEventListener("pointerdown",startDraw);
+drawCanvas.addEventListener("pointermove",moveDraw);
+window.addEventListener("pointerup",endDraw);
+drawCanvas.addEventListener("touchstart",startDraw,{passive:false});
+drawCanvas.addEventListener("touchmove",moveDraw,{passive:false});
+window.addEventListener("touchend",endDraw);
+
+function clearDrawing(){dctx.clearRect(0,0,drawCanvas.width,drawCanvas.height);}
+document.getElementById("clear").onclick=()=>{pushUndo();clearDrawing();};
+document.getElementById("undo").onclick=()=>{if(undoStack.length)dctx.putImageData(undoStack.pop(),0,0);};
+
+// -------- galeria --------
+const STORE_KEY="desenhacomigo_galeria_v1";
+function loadGallery(){try{return JSON.parse(localStorage.getItem(STORE_KEY)||"[]");}catch(e){return[];}}
+function saveGallery(a){try{localStorage.setItem(STORE_KEY,JSON.stringify(a));}catch(e){}}
+document.getElementById("save").onclick=function(){
+  renderGuide(true); // sem grade na imagem salva
+  const out=document.createElement("canvas");out.width=drawCanvas.width;out.height=drawCanvas.height;
+  const o=out.getContext("2d");o.fillStyle="#ffffff";o.fillRect(0,0,out.width,out.height);
+  if(showGuide&&(mode==="lesson"||(mode==="trace"&&traceImg)))o.drawImage(guideCanvas,0,0);
+  o.drawImage(drawCanvas,0,0);
+  renderGuide();
+  let data=null;try{data=out.toDataURL("image/png");}catch(e){}
+  if(data){const a=loadGallery();a.unshift({img:data,when:Date.now()});saveGallery(a);}
+  const btn=this,txt=btn.textContent;btn.textContent="✅ Guardado!";setTimeout(()=>btn.textContent=txt,1200);
+};
+function renderGallery(){
+  const a=loadGallery(),g=document.getElementById("ggrid"),empty=document.getElementById("gempty");
+  g.innerHTML="";
+  if(!a.length){empty.classList.remove("hidden");g.classList.add("hidden");return;}
+  empty.classList.add("hidden");g.classList.remove("hidden");
+  a.forEach((item,idx)=>{
+    const card=document.createElement("div");card.className="gcard";
+    card.innerHTML='<img src="'+item.img+'" alt="desenho"><button class="del">🗑️</button>';
+    card.querySelector(".del").onclick=()=>{const b=loadGallery();b.splice(idx,1);saveGallery(b);renderGallery();};
+    g.appendChild(card);
+  });
+}
+</script>
+<script>
+// Registra o service worker (instalação/offline). Ignorado onde não houver suporte.
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
