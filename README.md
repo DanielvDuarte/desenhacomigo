@@ -10,6 +10,7 @@ App web infantil para aprender a desenhar passo a passo, em português. Feito pe
 - **Traçar foto** — carrega qualquer foto do aparelho e desenha por cima, com controle de transparência. Desenhos realistas e ilimitados.
 - **Desenho livre** — tela em branco com todas as ferramentas.
 - **Meus desenhos** — galeria que guarda as criações (no próprio navegador, via `localStorage`).
+- **Pintar (balde)** — seleciona o balde, clica dentro de uma forma fechada e preenche o interior inteiro com a cor escolhida (flood fill), parando na borda.
 - Paleta com 24 cores (inclui tons de pele), 3 espessuras de pincel, borracha, desfazer e limpar.
 
 ## Tecnologia

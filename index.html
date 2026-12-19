@@ -195,10 +195,11 @@
   <div class="tools">
     <div class="colors" id="colors"></div>
     <div class="toolrow">
+      <button class="tbtn" id="bucket">🪣 Pintar</button>
       <button class="tbtn" id="eraser">🧽</button>
       <button class="tbtn" id="undo">↩️</button>
       <button class="tbtn" id="clear">🗑️</button>
-      <button class="tbtn" id="gridToggle">▦ Grade</button>
+      <button class="tbtn" id="gridToggle">▦</button>
     </div>
     <div class="toolrow">
       <div class="sizes" id="sizes"></div>
@@ -322,7 +323,7 @@ const PALETTE=[
 
 // -------- estado --------
 let currentSubject=null,currentStep=0,showGuide=true,mode="lesson",gridOn=false,playing=false;
-let brushColor="#2b2b2b",brushSize=8,erasing=false;
+let brushColor="#2b2b2b",brushSize=8,erasing=false,bucket=false;
 let drawing=false,lastX=0,lastY=0;
 let traceImg=null,traceOpacity=.45;
 const undoStack=[];
@@ -523,7 +524,32 @@ SIZES.forEach((sz,i)=>{
   b.onclick=()=>{brushSize=sz;document.querySelectorAll(".szb").forEach(x=>x.classList.remove("on"));b.classList.add("on");};
   sizesEl.appendChild(b);
 });
-document.getElementById("eraser").onclick=function(){erasing=!erasing;this.classList.toggle("on",erasing);};
+document.getElementById("eraser").onclick=function(){erasing=!erasing;this.classList.toggle("on",erasing);if(erasing){bucket=false;document.getElementById("bucket").classList.remove("on");}};
+document.getElementById("bucket").onclick=function(){bucket=!bucket;this.classList.toggle("on",bucket);if(bucket){erasing=false;document.getElementById("eraser").classList.remove("on");}};
+function hexToRgb(h){h=h.replace("#","");return[parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)];}
+function floodFill(sx,sy,hex){
+  const w=drawCanvas.width,h=drawCanvas.height;sx=sx|0;sy=sy|0;
+  if(sx<0||sy<0||sx>=w||sy>=h)return;
+  const img=dctx.getImageData(0,0,w,h),d=img.data;
+  const idx=(x,y)=>(y*w+x)<<2;
+  const s=idx(sx,sy),T=[d[s],d[s+1],d[s+2],d[s+3]];
+  const rgb=hexToRgb(hex),fr=rgb[0],fg=rgb[1],fb=rgb[2];
+  if(T[3]===255&&Math.abs(T[0]-fr)+Math.abs(T[1]-fg)+Math.abs(T[2]-fb)<12)return;
+  const same=i=>{const a=d[i]-T[0],b=d[i+1]-T[1],c=d[i+2]-T[2],e=d[i+3]-T[3];return a*a+b*b+c*c+e*e<=2600;};
+  const stack=[[sx,sy]];
+  while(stack.length){
+    const p=stack.pop();let x=p[0],yy=p[1];
+    while(yy>=0&&same(idx(x,yy)))yy--;
+    yy++;let left=false,right=false;
+    while(yy<h&&same(idx(x,yy))){
+      const i=idx(x,yy);d[i]=fr;d[i+1]=fg;d[i+2]=fb;d[i+3]=255;
+      if(x>0){if(same(idx(x-1,yy))){if(!left){stack.push([x-1,yy]);left=true;}}else left=false;}
+      if(x<w-1){if(same(idx(x+1,yy))){if(!right){stack.push([x+1,yy]);right=true;}}else right=false;}
+      yy++;
+    }
+  }
+  dctx.putImageData(img,0,0);
+}
 
 // -------- desenhar --------
 function pos(e){
@@ -533,7 +559,7 @@ function pos(e){
 }
 function dprf(){return drawCanvas.width/drawCanvas.getBoundingClientRect().width;}
 function pushUndo(){try{undoStack.push(dctx.getImageData(0,0,drawCanvas.width,drawCanvas.height));if(undoStack.length>12)undoStack.shift();}catch(e){}}
-function startDraw(e){e.preventDefault();pushUndo();drawing=true;const p=pos(e);lastX=p.x;lastY=p.y;drawDot(p.x,p.y);}
+function startDraw(e){e.preventDefault();const p=pos(e);if(bucket){pushUndo();floodFill(p.x,p.y,brushColor);return;}pushUndo();drawing=true;lastX=p.x;lastY=p.y;drawDot(p.x,p.y);}
 function moveDraw(e){
   if(!drawing)return;e.preventDefault();const p=pos(e);
   dctx.globalCompositeOperation=erasing?"destination-out":"source-over";
